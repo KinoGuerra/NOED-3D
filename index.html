@@ -7,7 +7,7 @@
   <meta name="description" content="Explorá ideas de impresión 3D para costura, hogar y escritorio. Consultá por piezas personalizadas con descuento por cantidad en NOED 3D Córdoba.">
   <title>NOED 3D Córdoba · Catálogo de impresión 3D</title>
   <link rel="icon" href="assets/noed-3d-blanco.webp" type="image/webp">
-  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="estilos.css?v=celeste">
   <script src="productos.js" defer></script>
   <script src="catalogo.js" defer></script>
 </head>
@@ -66,7 +66,7 @@
       <div class="presentacion">
         <h1 id="titulo">Impresión 3D<br><span>a tu medida.</span></h1>
         <p>Piezas para organizar, decorar y regalar.<br>Elegí tu modelo y personalizalo.</p>
-        <a class="boton violeta explorar" href="#catalogo">Explorar catálogo <svg aria-hidden="true"><use href="#abajo"/></svg></a>
+        <a class="boton oscuro explorar" href="#catalogo">Explorar catálogo <svg aria-hidden="true"><use href="#abajo"/></svg></a>
       </div>
       <div class="escena">
         <img src="assets/fotos/portada-celeste.webp" alt="Pulpo articulado violeta, florero naranja y maceta sonriente con una suculenta" width="2100" height="749" fetchpriority="high">
@@ -111,7 +111,7 @@
       <div class="vacio" id="sin-resultados" hidden>
         <h3>No encontramos ese producto</h3>
         <p>Probá con otro nombre o buscá en todas las categorías.</p>
-        <button class="boton violeta" id="limpiar">Ver todos los productos</button>
+        <button class="boton" id="limpiar">Ver todos los productos</button>
       </div>
       <noscript>Activá JavaScript en tu navegador para ver los productos.</noscript>
     </section>
@@ -165,7 +165,7 @@
           <input id="texto" type="text" placeholder="Escribí el texto para la pieza" maxlength="32" autocomplete="off">
         </label>
         <div class="acciones-ficha">
-          <a class="boton violeta" id="consultar" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#whatsapp"/></svg>Consultar por WhatsApp</a>
+          <a class="boton" id="consultar" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#whatsapp"/></svg>Consultar por WhatsApp</a>
           <button class="icono favorito"><svg aria-hidden="true"><use href="#corazon"/></svg></button>
         </div>
         <small>Imagen ilustrativa. Colores a confirmar.</small>
@@ -177,10 +177,10 @@
     <h2 id="titulo-favoritos">Favoritos</h2>
     <div class="vacio" id="sin-favoritos">
       <p>Tocá el corazón de una pieza para guardarla y consultarla más tarde.</p>
-      <button class="boton violeta" id="volver-catalogo">Explorar catálogo</button>
+      <button class="boton" id="volver-catalogo">Explorar catálogo</button>
     </div>
     <ul id="lista-favoritos"></ul>
-    <a class="boton violeta" id="consultar-favoritos" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#whatsapp"/></svg>Consultar por WhatsApp</a>
+    <a class="boton" id="consultar-favoritos" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#whatsapp"/></svg>Consultar por WhatsApp</a>
     <small id="aviso-local" hidden>El navegador bloqueó el almacenamiento. Los favoritos durarán hasta que cierres esta página.</small>
   </dialog>
   <template id="modelo-tarjeta">

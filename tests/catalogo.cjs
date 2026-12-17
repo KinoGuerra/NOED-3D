@@ -48,6 +48,10 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
     }
     for (const [rubro, total] of Object.entries({Costura: 2, Soportes: 3, Personalizados: 3, Hogar: 2, Articulados: 2, Todos: 12})) {
       await page.getByRole("button", { name: rubro, exact: true }).click();
+      const seleccionado = page.locator('#filtros [aria-pressed="true"]');
+      assert.equal(await seleccionado.getAttribute("value"), rubro);
+      assert.deepEqual(await seleccionado.evaluate(b => [getComputedStyle(b).backgroundColor, getComputedStyle(b).color]),
+        ["rgb(101, 209, 255)", "rgb(17, 17, 17)"]);
       assert.equal((await nombres()).length, total);
       assert.equal(await page.isVisible("#descuento"), rubro === "Personalizados");
       if (rubro === "Personalizados") {
@@ -70,7 +74,9 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
       assert.equal(await page.isVisible("#descuento-ficha"), id !== "celular");
       await page.keyboard.press("Escape");
     }
-    await page.click('[data-favorito="celular"]');
+    const favorito = page.locator('#productos [data-favorito="celular"]');
+    await favorito.click();
+    assert.equal(await favorito.locator("svg").evaluate(s => getComputedStyle(s).fill), "rgb(101, 209, 255)");
     await page.click('.ver[data-ficha="vaso-500"]');
     assert.ok(await page.isVisible("#descuento-ficha"));
     await page.check('#colores [value="Lila"]');
