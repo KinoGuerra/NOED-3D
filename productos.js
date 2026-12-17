@@ -61,11 +61,11 @@ const productos = [
   },
   {
     id: "llavero",
-    nombre: "Llavero con nombre",
+    nombre: "Llavero personalizado",
     categoria: "Personalizados",
-    descripcion: "Letras en relieve sobre una base que sigue el contorno de tu nombre. Elegí el color de fondo.",
-    colores: ["Violeta", "Rosa", "Azul", "Negro"],
-    claves: "souvenir regalo nombre iniciales llaves"
+    descripcion: "Letras en relieve sobre una base que sigue el contorno del nombre.",
+    colores: ["Blanco", "Negro", "Celeste", "Azul", "Menta", "Rosa", "Lila", "Violeta", "Rojo", "Naranja"],
+    claves: "souvenir regalo nombres iniciales logos logotipo marca empresa llaves llaveros"
   },
   {
     id: "pulpo",
@@ -98,5 +98,29 @@ const productos = [
     descripcion: "Una maceta con forma de personaje sentado para tu suculenta. Contanos el diámetro de la planta y si necesitás un orificio de drenaje.",
     colores: ["Blanco", "Lila", "Menta", "Rosa"],
     claves: "planta suculenta macetita decoracion macetero"
+  },
+  {
+    id: "patita",
+    nombre: "Llavero de patita",
+    categoria: "Llaveros",
+    descripcion: "Una huellita con almohadillas blancas en relieve. Elegí el color de la base para tus llaves o tu mochila.",
+    colores: ["Celeste", "Rosa", "Negro", "Lila"],
+    claves: "huella mascota perro gato animal llaves"
+  },
+  {
+    id: "mate",
+    nombre: "Llavero de mate",
+    categoria: "Llaveros",
+    descripcion: "Un mate en miniatura con bombilla y detalles en relieve. Elegí el color del cuerpo del mate.",
+    colores: ["Menta", "Celeste", "Negro", "Naranja"],
+    claves: "yerba bombilla argentino souvenir llaves"
+  },
+  {
+    id: "corazon",
+    nombre: "Llavero de corazón",
+    categoria: "Llaveros",
+    descripcion: "Un corazón con caras geométricas que reflejan la luz desde distintos ángulos. Elegí tu color favorito.",
+    colores: ["Rojo", "Rosa", "Lila", "Celeste"],
+    claves: "regalo amor pareja geometrico facetado llaves"
   }
 ];

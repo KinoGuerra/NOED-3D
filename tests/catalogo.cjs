@@ -27,7 +27,7 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
     }
     const nombres = () => page.locator(".nombre").allTextContents();
     const iniciales = await nombres();
-    assert.equal(iniciales.length, 12);
+    assert.equal(iniciales.length, 15);
     assert.equal(new Set(iniciales).size, iniciales.length);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
     await page.evaluate(() => Promise.all(Array.from(document.images, i => { i.loading = "eager"; return i.decode(); })));
@@ -38,15 +38,17 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
     const fondos = await page.locator(".marca, .portada, #como-pedir").evaluateAll(nodos => nodos.map(n => getComputedStyle(n).backgroundColor));
     assert.deepEqual(fondos, ["rgb(255, 255, 255)", "rgb(188, 230, 252)", "rgb(188, 230, 252)", "rgb(255, 255, 255)"]);
     assert.equal(await page.getAttribute(".escena img", "src"), "assets/fotos/portada-celeste.webp");
-    const enlaces = await page.locator(".rapida").evaluateAll(items => items.map(a => a.href));
-    enlaces.forEach((url, i) => assert.ok(mensaje(url).includes(iniciales[i])));
+    const enlaces = await page.locator("a.rapida").evaluateAll(items => items.map(a =>
+      [a.href, a.closest(".producto").querySelector(".nombre").textContent]));
+    assert.equal(enlaces.length, iniciales.length - 1);
+    enlaces.forEach(([url, nombre]) => assert.ok(mensaje(url).includes(nombre)));
 
     for (const punto of await page.locator(".punto").all()) {
       await punto.click();
       assert.equal(await page.locator("#nombre").textContent(), await punto.textContent());
       await page.keyboard.press("Escape");
     }
-    for (const [rubro, total] of Object.entries({Costura: 2, Soportes: 3, Personalizados: 3, Hogar: 2, Articulados: 2, Todos: 12})) {
+    for (const [rubro, total] of Object.entries({Costura: 2, Soportes: 3, Personalizados: 3, Llaveros: 3, Hogar: 2, Articulados: 2, Todos: 15})) {
       await page.getByRole("button", { name: rubro, exact: true }).click();
       const seleccionado = page.locator('#filtros [aria-pressed="true"]');
       assert.equal(await seleccionado.getAttribute("value"), rubro);
@@ -82,10 +84,12 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
     await page.check('#colores [value="Lila"]');
     await page.fill("#texto", "Mía & Lu + Sol");
     await page.click("#ficha .favorito");
-    const [navegacion] = await Promise.all([
+    const [navegacion, destino] = await Promise.all([
       context.waitForEvent("request", { predicate: r => r.isNavigationRequest(), timeout: 5000 }),
+      context.waitForEvent("page", { timeout: 5000 }),
       page.click("#consultar")
     ]);
+    await destino.close();
     assert.match(mensaje(navegacion.url()), /Vaso personalizado de 500 ml.*lila.*Mía & Lu \+ Sol/);
     await page.click("#ficha .cerrar");
     await page.click("#ver-favoritos");
@@ -102,6 +106,60 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
     await page.goto(inicio + "?categoria=Personalizados#catalogo");
     assert.equal((await nombres()).length, 3);
     assert.ok(await page.isVisible("#descuento"));
+    await page.click('button.rapida[data-ficha="llavero"]');
+    assert.ok(await page.isChecked('[value="nombres"]'));
+    await page.fill("#nombre-llavero", "  ");
+    await page.click("#consultar");
+    assert.match(await page.innerText("#error-llavero"), /nombre/);
+    await page.fill("#nombre-llavero", "José & Lu");
+    await page.click("#consultar");
+    assert.match(await page.innerText("#error-llavero"), /color/);
+    for (const tono of ["Celeste", "Rosa", "Blanco", "Menta"]) await page.check('#colores [value="' + tono + '"]');
+    assert.ok(await page.isDisabled('#colores [value="Rojo"]'));
+    await page.uncheck('#colores [value="Menta"]');
+    await page.check('#colores [value="Rojo"]');
+    const consultaFicha = async () => mensaje(await page.getAttribute("#consultar", "href"));
+    const pedido = await consultaFicha();
+    assert.match(pedido, /Llavero personalizado.*José & Lu.*Blanco, Celeste, Rosa, Rojo/);
+    await page.click("#ficha .favorito");
+    await page.check('[value="logos"]');
+    assert.match(await page.innerText("#descripcion"), /4 colores/);
+    await page.locator("#foto img").evaluate(img => img.decode());
+    assert.ok(await page.isHidden("#grupo-colores"));
+    assert.ok(await page.isHidden("#nombre-llavero"));
+    await page.click("#consultar");
+    assert.match(await page.innerText("#error-llavero"), /imagen/);
+    await page.setInputFiles("#archivo-logo", {name: "roto.png", mimeType: "image/png", buffer: Buffer.from("invalido")});
+    await page.getByText(/No pudimos abrir/).waitFor();
+    await page.evaluate(() => {
+      navigator.canShare = ({files}) => files.length === 1;
+      navigator.share = async ({files, text}) => { window.compartido = [files[0].name, text]; };
+    });
+    await page.setInputFiles("#archivo-logo", "assets/noed-3d-blanco.webp");
+    await page.locator("#mini-logo").waitFor();
+    const logo = await consultaFicha();
+    assert.match(logo, /Llavero personalizado.*logo.*4 colores/);
+    assert.doesNotMatch(logo, /José|Celeste|blob:|data:|webp/);
+    await page.click("#compartir-logo");
+    assert.deepEqual(await page.evaluate(() => window.compartido), ["noed-3d-blanco.webp", logo]);
+    await page.setInputFiles("#archivo-logo", "assets/fotos/llavero-logo.webp");
+    await page.getByText("llavero-logo.webp", {exact:true}).waitFor();
+    await page.check('[value="nombres"]');
+    assert.equal(await consultaFicha(), pedido);
+    await page.check('[value="logos"]');
+    await page.click("#quitar-logo");
+    assert.ok(await page.isHidden("#mini-logo"));
+    assert.equal(await page.getAttribute("#consultar", "href"), "#");
+    await page.check('[value="nombres"]');
+    await page.click("#ficha .cerrar");
+    await page.click("#ver-favoritos");
+    assert.equal(mensaje(await page.getAttribute("#consultar-favoritos", "href")), pedido);
+    await page.goto(inicio + "?categoria=Llaveros#catalogo");
+    assert.deepEqual(await nombres(), ["Llavero de patita", "Llavero de mate", "Llavero de corazón"]);
+    await page.click('.ver[data-ficha="mate"]');
+    assert.ok(await page.isHidden("#tipo-llavero"));
+    assert.ok(await page.isHidden("#descuento-ficha"));
+    assert.match(await consultaFicha(), /Llavero de mate.*menta/);
     assert.deepEqual(errores, []);
   });
 }

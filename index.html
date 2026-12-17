@@ -7,9 +7,9 @@
   <meta name="description" content="Explorá ideas de impresión 3D para costura, hogar y escritorio. Consultá por piezas personalizadas con descuento por cantidad en NOED 3D Córdoba.">
   <title>NOED 3D Córdoba · Catálogo de impresión 3D</title>
   <link rel="icon" href="assets/noed-3d-blanco.webp" type="image/webp">
-  <link rel="stylesheet" href="estilos.css?v=celeste">
-  <script src="productos.js" defer></script>
-  <script src="catalogo.js" defer></script>
+  <link rel="stylesheet" href="estilos.css?v=llaveros">
+  <script src="productos.js?v=llaveros" defer></script>
+  <script src="catalogo.js?v=llaveros" defer></script>
 </head>
 <body id="inicio">
   <svg class="simbolos" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -32,6 +32,11 @@
     <symbol id="costura" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3.3"/><circle cx="6" cy="18" r="3.3"/><path d="m8.5 8.2 12.2 11.4M8.5 15.8 20.7 4.4"/></symbol>
     <symbol id="soportes" viewBox="0 0 24 24"><rect x="3.9" y="4.5" width="16.2" height="11.4" rx="1.6"/><path d="m4.2 15.6-2.6 3.1A.8.8 0 0 0 2.2 20h19.6a.8.8 0 0 0 .6-1.3l-2.6-3.1"/></symbol>
     <symbol id="personalizados" viewBox="0 0 24 24"><path d="M9.5 3 12 10l6.5 2.5L12 15l-2.5 7L7 15 .9 12.5 7 10zM19 1.5v6M16 4.5h6M19.5 17v4M17.5 19h4"/></symbol>
+    <symbol id="llaveros" viewBox="0 0 24 24">
+      <circle cx="7.5" cy="7.5" r="5"/>
+      <path d="m11 11 10 10m-4-4 3-3m-6 0 2-2"/>
+    </symbol>
+    <symbol id="adjuntar" viewBox="0 0 24 24"><path d="m20 11-8.7 8.7a5.7 5.7 0 0 1-8-8l9-9a4 4 0 0 1 5.7 5.7l-8.6 8.5a2.1 2.1 0 0 1-3-3L14 6.4"/></symbol>
     <symbol id="hogar" viewBox="0 0 24 24"><path d="M3 10 12 2.7 21 10v9.2a1.8 1.8 0 0 1-1.8 1.8H15v-7H9v7H4.8A1.8 1.8 0 0 1 3 19.2z"/></symbol>
     <symbol id="articulados" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 20V12L3 7m9 5 9-5M7.5 4.5l9 5"/></symbol>
     <symbol id="oferta" viewBox="0 0 24 24">
@@ -119,7 +124,7 @@
     <section id="como-pedir" class="pedido">
       <div>
         <h2>Cómo pedir</h2>
-        <p>Abrí la ficha de la pieza que te guste, elegí el color y tocá <strong>Consultar por WhatsApp</strong>. Se abre un mensaje con tu selección. Podés agregar medidas y cantidades antes de enviarlo.</p>
+        <p>Abrí la ficha de la pieza que te guste, elegí las opciones y tocá <strong>Consultar por WhatsApp</strong>. Se abre un mensaje con tu selección. Podés agregar medidas y cantidades antes de enviarlo.</p>
       </div>
       <a class="boton oscuro" data-whatsapp="¡Hola, NOED 3D! Tengo una idea para imprimir en 3D. ¿Podemos ver si se puede hacer y cuánto costaría?" target="_blank" rel="noopener noreferrer">
         <svg aria-hidden="true"><use href="#whatsapp"/></svg>Consultar por otro diseño
@@ -156,14 +161,39 @@
       <div class="informacion">
         <h2 id="nombre"></h2>
         <strong id="descuento-ficha" hidden><svg aria-hidden="true"><use href="#oferta"/></svg>Descuento por cantidad</strong>
-        <p id="descripcion"></p>
-        <fieldset>
-          <legend>Color para consultar <span id="color-elegido"></span></legend>
-          <div id="colores"></div>
+        <fieldset id="tipo-llavero" aria-label="Diseño del llavero" hidden>
+          <label><input type="radio" name="tipo" value="nombres" checked>Nombres</label>
+          <label><input type="radio" name="tipo" value="logos">Logos</label>
         </fieldset>
+        <p id="descripcion"></p>
+        <label id="campo-nombre" hidden>Nombre
+          <input id="nombre-llavero" type="text" placeholder="Ej. Luna" maxlength="32" autocomplete="off" required>
+        </label>
+        <fieldset id="grupo-colores">
+          <legend><span id="etiqueta-color">Color para consultar</span> <span id="color-elegido"></span></legend>
+          <div id="colores"></div>
+          <small id="tonos-elegidos" aria-live="polite" hidden></small>
+        </fieldset>
+        <div id="panel-logo" hidden>
+          <div class="archivo">
+            <label class="adjuntar">
+              <svg aria-hidden="true"><use href="#adjuntar"/></svg>
+              <span>
+                <span id="nombre-archivo"></span>
+                <span id="accion-logo">Adjuntar imagen del logo</span>
+              </span>
+              <input id="archivo-logo" type="file" accept="image/png,image/jpeg,image/webp" aria-labelledby="accion-logo" aria-describedby="formatos">
+            </label>
+            <button id="quitar-logo" class="icono" aria-label="Quitar imagen" hidden><svg aria-hidden="true"><use href="#cerrar"/></svg></button>
+          </div>
+          <small id="formatos">PNG, JPG o WebP</small>
+          <p id="envio-logo">La imagen queda en tu dispositivo. Al abrir WhatsApp, adjuntala en el chat.</p>
+          <button id="compartir-logo" hidden>Compartir imagen y consulta</button>
+        </div>
         <label id="personalizacion">Nombre o iniciales <span>(opcional)</span>
           <input id="texto" type="text" placeholder="Escribí el texto para la pieza" maxlength="32" autocomplete="off">
         </label>
+        <p id="error-llavero" role="alert" hidden></p>
         <div class="acciones-ficha">
           <a class="boton" id="consultar" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#whatsapp"/></svg>Consultar por WhatsApp</a>
           <button class="icono favorito"><svg aria-hidden="true"><use href="#corazon"/></svg></button>
@@ -180,6 +210,7 @@
       <button class="boton" id="volver-catalogo">Explorar catálogo</button>
     </div>
     <ul id="lista-favoritos"></ul>
+    <small id="aviso-llavero" hidden></small>
     <a class="boton" id="consultar-favoritos" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#whatsapp"/></svg>Consultar por WhatsApp</a>
     <small id="aviso-local" hidden>El navegador bloqueó el almacenamiento. Los favoritos durarán hasta que cierres esta página.</small>
   </dialog>
