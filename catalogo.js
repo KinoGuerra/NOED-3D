@@ -5,13 +5,11 @@ const buscar = $("#buscar");
 const paleta = {
   Lila: "#bda1e4", Menta: "#88cbb1", Rosa: "#f3879a", Azul: "#3158bc",
   Negro: "#333237", Naranja: "#ff741c", Blanco: "#fcf9ef", Violeta: "#9036ca",
-  Celeste: "#65d1ff", Rojo: "#ed342e"
+  Celeste: "#65d1ff", Rojo: "#ed342e", Verde: "#008046", Amarillo: "#ffce18"
 };
 const maxColores = 4;
 const archivoLogo = $("#archivo-logo");
-const miniLogo = new Image(60, 60);
-miniLogo.id = "mini-logo";
-miniLogo.alt = "Vista previa de tu logo";
+const adjuntos = new Map();
 const errorLlavero = $("#error-llavero");
 const elecciones = new Map();
 const favoritos = new Set();
@@ -19,6 +17,7 @@ let categoria = "Todos";
 let actual;
 
 function rutaFoto(id) {
+  if (id.startsWith("vaso-")) return "assets/fotos/" + id + ".webp?v=chops";
   return "assets/fotos/" + id + ".webp" + (id.startsWith("llavero") ? "?v=negro" : "");
 }
 
@@ -41,7 +40,8 @@ function mensajeConsulta(modelos) {
     if (tipo === "nombres") return "“" + nombre + "” con el nombre «" + texto + "» en " + colores.join(", ");
     const acabado = color ? " en color " + color.toLowerCase() : "";
     const grabado = texto ? " con el texto «" + texto + "»" : "";
-    return "“" + nombre + "”" + acabado + grabado;
+    const escudo = adjuntos.has(id) ? " y mi escudo en el frente" : "";
+    return "“" + nombre + "”" + acabado + grabado + escudo;
   });
   const piezas = lineas.length === 1 ? "el modelo " + lineas[0] + "." : "estas piezas\n• " + lineas.join("\n• ");
   return "¡Hola, NOED 3D! Quería consultar por " + piezas + "\n¿Me pasarían el precio y el tiempo de entrega?";
@@ -81,14 +81,26 @@ function pintarCatalogo() {
   $("#descuento").hidden = !visibles.length || !visibles.every(p => p.categoria === "Personalizados");
   $("#productos").replaceChildren(...visibles.map(p => {
     const tarjeta = $("#modelo-tarjeta").content.firstElementChild.cloneNode(true);
-    tarjeta.querySelector(".ver").dataset.ficha = p.id;
+    const ver = tarjeta.querySelector(".ver");
+    ver.dataset.ficha = p.id;
     tarjeta.querySelector(".imagen").append(imagen(p));
     tarjeta.querySelector(".nombre").textContent = p.nombre;
     resenas.vincular(tarjeta.querySelector(".valoracion"), p);
-    tarjeta.querySelector(".rubro").textContent = p.categoria;
+    tarjeta.querySelector(".rubro").textContent = p.id === "llavero" ? "Nombre o logo" : p.categoria;
     tarjeta.querySelector(".favorito").dataset.favorito = p.id;
     const enlace = tarjeta.querySelector(".rapida");
     if (p.id === "llavero") {
+      ver.dataset.diseno = "nombres";
+      const logo = document.createElement("button");
+      logo.className = "opcion-logo";
+      logo.dataset.ficha = p.id;
+      logo.dataset.diseno = "logos";
+      logo.setAttribute("aria-label", "Personalizar llavero con tu logo");
+      logo.setAttribute("aria-haspopup", "dialog");
+      logo.append(imagen({ id: "llavero-logo" }, 144));
+      ver.after(logo);
+    }
+    if (p.categoria === "Personalizados") {
       const personalizar = document.createElement("button");
       personalizar.className = "rapida";
       personalizar.dataset.ficha = p.id;
@@ -134,6 +146,7 @@ $("#limpiar").addEventListener("click", () => {
 });
 
 function actualizarConsulta() {
+  errorLlavero.hidden = true;
   if (actual.id === "llavero") {
     const tipo = $("#tipo-llavero input:checked").value;
     const colores = Array.from(document.querySelectorAll("#colores input:checked"), opcion => opcion.value);
@@ -143,7 +156,6 @@ function actualizarConsulta() {
     $("#color-elegido").textContent = colores.length + " de " + maxColores;
     $("#tonos-elegidos").textContent = colores.join(", ") || "Elegí entre 1 y 4 colores.";
     elecciones.set(actual.id, { tipo, colores, texto: $("#nombre-llavero").value.trim() });
-    errorLlavero.hidden = true;
     $("#consultar").href = faltaLlavero() ? "#" : consulta([actual]);
     return;
   }
@@ -151,14 +163,15 @@ function actualizarConsulta() {
   elecciones.set(actual.id, { color, texto: $("#texto").value.trim() });
   $("#color-elegido").textContent = color;
   $("#consultar").href = consulta([actual]);
-  const tarjeta = $("#productos [data-ficha='" + actual.id + "']");
-  if (tarjeta) tarjeta.parentElement.querySelector(".rapida").href = $("#consultar").href;
+  const enlace = $("#productos .producto:has(.ver[data-ficha='" + actual.id + "']) a.rapida");
+  if (enlace) enlace.href = $("#consultar").href;
 }
 
-function abrirFicha(p) {
+function abrirFicha(p, diseno) {
   actual = p;
   const seleccion = elecciones.get(p.id);
   $("#foto").replaceChildren(imagen(p));
+  $("#foto img").alt = p.imagenAlt || "";
   $("#nombre").textContent = p.nombre;
   resenas.vincular($("#ficha .valoracion"), p);
   $("#descripcion").textContent = p.descripcion;
@@ -169,8 +182,11 @@ function abrirFicha(p) {
   $("#personalizacion").hidden = !personalizado || llavero;
   $("#descuento-ficha").hidden = !personalizado;
   $("#tonos-elegidos").hidden = !llavero;
-  $("#etiqueta-color").textContent = llavero ? "Colores" : "Color para consultar";
-  $("#campo-nombre").hidden = $("#panel-logo").hidden = errorLlavero.hidden = true;
+  $("#etiqueta-color").textContent = llavero ? "Colores" : personalizado ? "Color principal" : "Color para consultar";
+  $("#campo-nombre").hidden = true;
+  $("#panel-logo").hidden = !personalizado;
+  archivoLogo.value = "";
+  if (personalizado) mostrarAdjunto();
   $("#grupo-colores").hidden = false;
   $("#texto").value = seleccion?.texto || "";
   $("#colores").replaceChildren(...p.colores.map(color => {
@@ -185,6 +201,7 @@ function abrirFicha(p) {
     return opcion;
   }));
   if (llavero) {
+    if (diseno) $('#tipo-llavero input[value="' + diseno + '"]').checked = true;
     $("#nombre-llavero").value = seleccion?.texto || "";
     mostrarTipo();
   } else actualizarConsulta();
@@ -212,7 +229,7 @@ $("#nombre-llavero").addEventListener("input", actualizarConsulta);
 
 function faltaLlavero() {
   const pedido = elecciones.get("llavero");
-  if (pedido?.tipo === "logos") return miniLogo.isConnected ? "" : "Adjuntá la imagen del logo.";
+  if (pedido?.tipo === "logos") return adjuntos.has("llavero") ? "" : "Adjuntá la imagen del logo.";
   if (!pedido?.texto) return "Escribí el nombre para el llavero.";
   if (!pedido.colores.length) return "Elegí al menos un color.";
   return "";
@@ -232,50 +249,57 @@ $("#consultar").addEventListener("click", evento => {
   else $("#colores input").focus();
 });
 
-function limpiarLogo() {
-  miniLogo.remove();
-  if (miniLogo.src) URL.revokeObjectURL(miniLogo.src);
-  miniLogo.removeAttribute("src");
-  $("#nombre-archivo").textContent = "";
-  $("#accion-logo").textContent = "Adjuntar imagen del logo";
-  $("#quitar-logo").hidden = $("#compartir-logo").hidden = true;
+function mostrarAdjunto() {
+  const adjunto = adjuntos.get(actual.id);
+  const llavero = actual.id === "llavero";
+  $("#mini-logo")?.remove();
+  $("#nombre-archivo").textContent = adjunto?.archivo.name || "";
+  $("#accion-logo").textContent = adjunto ? "Cambiar imagen" : llavero ? "Adjuntar imagen del logo" : "Adjuntar escudo (opcional)";
+  $("#envio-logo").hidden = !llavero && !adjunto;
+  $("#quitar-logo").hidden = !adjunto;
+  $("#compartir-logo").hidden = !adjunto || !navigator.share || !navigator.canShare?.({ files: [adjunto.archivo] });
+  if (adjunto) $("#panel-logo .adjuntar").prepend(adjunto.vista);
+}
+
+function cambiarAdjunto(nuevo) {
+  const anterior = adjuntos.get(actual.id);
+  if (anterior) URL.revokeObjectURL(anterior.vista.src);
+  if (nuevo) adjuntos.set(actual.id, nuevo);
+  else adjuntos.delete(actual.id);
+  mostrarAdjunto();
+  actualizarConsulta();
 }
 
 $("#quitar-logo").addEventListener("click", () => {
   archivoLogo.value = "";
-  limpiarLogo();
-  actualizarConsulta();
+  cambiarAdjunto();
   archivoLogo.focus();
 });
 archivoLogo.addEventListener("change", async () => {
   const archivo = archivoLogo.files[0];
-  limpiarLogo();
-  actualizarConsulta();
   if (!archivo) return;
+  const vista = new Image(60, 60);
+  vista.id = "mini-logo";
+  vista.alt = "Vista previa del diseño";
   try {
     if (!["image/png", "image/jpeg", "image/webp"].includes(archivo.type)) throw new Error();
-    miniLogo.src = URL.createObjectURL(archivo);
-    await miniLogo.decode();
+    vista.src = URL.createObjectURL(archivo);
+    await vista.decode();
   } catch {
+    if (vista.src) URL.revokeObjectURL(vista.src);
     if (archivoLogo.files[0] !== archivo) return;
     archivoLogo.value = "";
-    limpiarLogo();
-    if (actual.id === "llavero" && !$("#panel-logo").hidden) {
+    if (!$("#panel-logo").hidden) {
       avisarLlavero("No pudimos abrir esa imagen. Probá con un archivo PNG, JPG o WebP.");
     }
     return;
   }
-  if (archivoLogo.files[0] !== archivo) return;
-  $("#nombre-archivo").textContent = archivo.name;
-  $("#accion-logo").textContent = "Cambiar imagen";
-  $(".adjuntar").prepend(miniLogo);
-  $("#quitar-logo").hidden = false;
-  $("#compartir-logo").hidden = !navigator.share || !navigator.canShare?.({ files: [archivo] });
-  if (actual.id === "llavero") actualizarConsulta();
+  if (archivoLogo.files[0] !== archivo) return URL.revokeObjectURL(vista.src);
+  cambiarAdjunto({ archivo, vista });
 });
 $("#compartir-logo").addEventListener("click", async () => {
   try {
-    await navigator.share({ files: [archivoLogo.files[0]], text: mensajeConsulta([actual]) });
+    await navigator.share({ files: [adjuntos.get(actual.id).archivo], text: mensajeConsulta([actual]) });
   } catch (error) {
     if (error.name !== "AbortError") avisarLlavero("Abrí la consulta por WhatsApp y adjuntá la imagen en el chat.");
   }
@@ -309,10 +333,11 @@ function pintarFavoritos() {
   $("#consultar-favoritos").hidden = !seleccion.length;
   const incompleto = favoritos.has("llavero") && faltaLlavero();
   $("#consultar-favoritos").href = incompleto ? "#" : consulta(seleccion);
-  $("#aviso-llavero").hidden = !favoritos.has("llavero") || (!incompleto && elecciones.get("llavero")?.tipo !== "logos");
+  const llevaImagen = seleccion.some(p => adjuntos.has(p.id) && elecciones.get(p.id)?.tipo !== "nombres");
+  $("#aviso-llavero").hidden = !incompleto && !llevaImagen;
   $("#aviso-llavero").textContent = incompleto
     ? "Completá el diseño del llavero para consultar por tus favoritos."
-    : "Recordá adjuntar el logo en el chat de WhatsApp.";
+    : "Recordá adjuntar las imágenes de tu pedido en el chat de WhatsApp.";
   $("#lista-favoritos").replaceChildren(...seleccion.map(p => {
     const fila = document.createElement("li");
     fila.innerHTML = '<button class="miniatura"></button>' +
@@ -369,7 +394,7 @@ document.addEventListener("click", evento => {
   }
   if ($("#navegacion").classList.contains("abierto")) menu(false);
   const abrir = objetivo.closest("[data-ficha]");
-  if (abrir) abrirFicha(productos.find(p => p.id === abrir.dataset.ficha));
+  if (abrir) abrirFicha(productos.find(p => p.id === abrir.dataset.ficha), abrir.dataset.diseno);
   const guardar = objetivo.closest("[data-favorito]");
   if (guardar) {
     const id = guardar.dataset.favorito;

@@ -53,7 +53,8 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
     assert.equal(await page.getAttribute(".escena img", "src"), "assets/fotos/portada-celeste.webp");
     const enlaces = await page.locator("a.rapida").evaluateAll(items => items.map(a =>
       [a.href, a.closest(".producto").querySelector(".nombre").textContent]));
-    assert.equal(enlaces.length, iniciales.length - 1);
+    assert.equal(enlaces.length, iniciales.length - 3);
+    assert.deepEqual(await page.locator("button.rapida").allTextContents(), Array(3).fill("Personalizar"));
     enlaces.forEach(([url, nombre]) => assert.ok(mensaje(url).includes(nombre)));
 
     for (const punto of await page.locator(".punto").all()) {
@@ -79,7 +80,7 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
       await page.selectOption("#orden", orden);
       assert.deepEqual(await nombres(), resultado);
     }
-    for (const [busqueda, total] of [["soporte pc", 2], ["enebradores", 1], ["TElÉfono", 1], ["ninguno", 0]]) {
+    for (const [busqueda, total] of [["soporte pc", 2], ["enebradores", 1], ["TElÉfono", 1], ["vasos chop", 2], ["bula vinaka", 1], ["balderramas", 1], ["ninguno", 0]]) {
       await page.fill("#buscar", busqueda);
       assert.equal((await nombres()).length, total);
     }
@@ -92,8 +93,10 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
     const favorito = page.locator('#productos [data-favorito="celular"]');
     await favorito.click();
     assert.equal(await favorito.locator("svg").evaluate(s => getComputedStyle(s).fill), "rgb(101, 209, 255)");
-    await page.click('.ver[data-ficha="vaso-500"]');
+    await page.click('button.rapida[data-ficha="vaso-500"]');
     assert.ok(await page.isVisible("#descuento-ficha"));
+    assert.equal(await page.innerText("#nombre"), "Vaso Chop de 500 ml");
+    assert.match(await page.getAttribute("#foto img", "alt"), /Bula Vinaka/);
     await page.check('#colores [value="Lila"]');
     await page.fill("#texto", "Mía & Lu + Sol");
     await page.click("#ficha .favorito");
@@ -103,7 +106,7 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
       page.click("#consultar")
     ]);
     await destino.close();
-    assert.match(mensaje(navegacion.url()), /Vaso personalizado de 500 ml.*lila.*Mía & Lu \+ Sol/);
+    assert.match(mensaje(navegacion.url()), /Vaso Chop de 500 ml.*lila.*Mía & Lu \+ Sol/);
     await page.click("#ficha .cerrar");
     await page.click("#ver-favoritos");
     const conjunto = mensaje(await page.getAttribute("#consultar-favoritos", "href"));
@@ -119,6 +122,26 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
     await page.goto(inicio + "?categoria=Personalizados#catalogo");
     assert.equal((await nombres()).length, 3);
     assert.ok(await page.isVisible("#descuento"));
+    await page.click('button.rapida[data-ficha="vaso-1l"]');
+    assert.equal(await page.innerText("#nombre"), "Vaso Chop de 1 L");
+    assert.match(await page.getAttribute("#foto img", "alt"), /Balderramas/);
+    await page.fill("#texto", "22");
+    await page.setInputFiles("#archivo-logo", "assets/noed-3d-blanco.webp");
+    await page.waitForSelector("#mini-logo");
+    assert.match(mensaje(await page.getAttribute("#consultar", "href")), /Vaso Chop de 1 L.*verde.*22.*escudo/);
+    await page.click("#ficha .cerrar");
+    await page.click('button.rapida[data-ficha="vaso-500"]');
+    assert.ok(await page.isHidden("#mini-logo"));
+    assert.doesNotMatch(mensaje(await page.getAttribute("#consultar", "href")), /22|escudo/);
+    await page.click("#ficha .cerrar");
+    await page.click('.opcion-logo');
+    assert.ok(await page.isChecked('[value="logos"]'));
+    assert.ok(await page.isHidden("#mini-logo"));
+    assert.equal(await page.getAttribute("#foto img", "src"), await page.getAttribute(".opcion-logo img", "src"));
+    await page.click("#ficha .cerrar");
+    await page.click('.ver[data-ficha="llavero"]');
+    assert.ok(await page.isChecked('[value="nombres"]'));
+    await page.click("#ficha .cerrar");
     await page.click('button.rapida[data-ficha="llavero"]');
     assert.ok(await page.isChecked('[value="nombres"]'));
     const fotoNombre = await page.getAttribute('.ver[data-ficha="llavero"] img', "src");
@@ -170,6 +193,12 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
     assert.ok(await page.isHidden("#mini-logo"));
     assert.equal(await page.getAttribute("#consultar", "href"), "#");
     await page.check('[value="nombres"]');
+    await page.click("#ficha .cerrar");
+    await page.click('button.rapida[data-ficha="vaso-1l"]');
+    assert.equal(await page.inputValue("#texto"), "22");
+    assert.ok(await page.isVisible("#mini-logo"));
+    await page.click("#quitar-logo");
+    assert.doesNotMatch(mensaje(await page.getAttribute("#consultar", "href")), /escudo/);
     await page.click("#ficha .cerrar");
     await page.click("#ver-favoritos");
     assert.equal(mensaje(await page.getAttribute("#consultar-favoritos", "href")), pedido);

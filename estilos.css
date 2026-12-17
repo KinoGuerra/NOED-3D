@@ -246,6 +246,23 @@ h1 span { color: var(--celeste-oscuro); }
 .imagen img { width: 100%; aspect-ratio: 1; transition: transform .45s var(--suave); }
 .ver:hover img { transform: scale(1.035); }
 .ver:hover { color: var(--celeste-oscuro); }
+.ver[data-diseno=nombres] .imagen { aspect-ratio: 1; background: #eae6e5; }
+.ver[data-diseno=nombres] img { height: 84%; object-fit: cover; object-position: 50% 75%; mask-image: linear-gradient(#000 84%, transparent); }
+.opcion-logo {
+  position: absolute;
+  top: 0;
+  left: 4%;
+  margin-top: 61%;
+  width: 35%;
+  aspect-ratio: 1;
+  border: 3px solid white;
+  border-radius: 22%;
+  background: white;
+  overflow: hidden;
+  transition: transform .25s var(--suave), border-color .2s;
+}
+.opcion-logo img { width: 100%; }
+.opcion-logo:is(:hover, :focus-visible) { border-color: var(--celeste-activo); transform: scale(1.06); }
 .nombre { display: block; margin-top: 14px; font: 680 clamp(1.075rem, 1.42vw, 1.27rem)/1.22 var(--titulo); letter-spacing: -.022em; text-wrap: balance; }
 .favorito { background: #fff; }
 .producto .favorito { position: absolute; right: 13px; top: 13px; width: 38px; height: 38px; }
@@ -382,16 +399,18 @@ label[for=comentario] { font-weight: 650; }
 
 /* Llavero personalizado */
 #tipo-llavero { display: flex; gap: 4px; margin-top: 18px; background: var(--celeste-claro); padding: 4px; border-radius: 30px; }
-#tipo-llavero label { position: relative; flex: 1; padding: 9px; text-align: center; font-weight: 650; border-radius: 24px; }
+#tipo-llavero label { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; flex: 1; padding: 4px 8px; font-weight: 650; border-radius: 26px; }
+#tipo-llavero img { border-radius: 50%; }
 #tipo-llavero input, .adjuntar input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
 #tipo-llavero label:hover, .adjuntar:hover { background: var(--celeste); }
 #tipo-llavero label:has(:checked) { background: var(--celeste-activo); }
 #tipo-llavero label:has(:focus-visible), .adjuntar:focus-within { outline: 2px solid var(--celeste-oscuro); }
 #campo-nombre { display: block; margin-bottom: 16px; }
-#colores:has(input[type=checkbox]) { display: grid; grid-template-columns: repeat(5, 32px); gap: 14px clamp(12px, 4vw, 20px); }
+#colores:has(:nth-child(6)) { display: grid; grid-template-columns: repeat(5, 32px); gap: 14px clamp(12px, 4vw, 20px); }
 #colores input:disabled { opacity: .32; cursor: not-allowed; }
 #tonos-elegidos { margin-top: 10px; }
 .archivo, .adjuntar { display: flex; align-items: center; gap: 8px; }
+#personalizacion:not([hidden]) + #panel-logo { margin-top: 16px; }
 .adjuntar { position: relative; cursor: pointer; padding: 15px 8px; flex: 1; justify-content: center; font-weight: 650; border: 1px dashed var(--celeste-oscuro); border-radius: 12px; background: var(--celeste-claro); }
 #formatos { text-align: center; margin-top: 5px; }
 .adjuntar:has(#mini-logo) { padding: 6px; justify-content: flex-start; border-style: solid; }
@@ -458,8 +477,10 @@ label[for=comentario] { font-weight: 650; }
   .detalle { display: block; background: #fff; }
   #foto img { width: 100%; max-height: 32dvh; object-fit: contain; background: #e7e2e0; }
   #ficha:has(#tipo-llavero:not([hidden])) #foto img { max-height: min(20dvh, 180px); }
+  #ficha:has(#personalizacion:not([hidden])) #foto { display: flex; align-items: center; height: min(22dvh, 220px); overflow: hidden; }
+  #ficha:has(#personalizacion:not([hidden])) #foto img { max-height: min(28dvh, 280px); }
   #tipo-llavero:not([hidden]) { margin-top: 12px; }
-  #tipo-llavero:not([hidden]) ~ .acciones-ficha { margin: 15px 0 8px; }
+  #descuento-ficha:not([hidden]) ~ .acciones-ficha { margin: 15px 0 8px; }
   #tipo-llavero:not([hidden]) + #descripcion { margin: 10px 0 14px; }
   #tipo-llavero:has([value=nombres]:checked):not([hidden]) + #descripcion { display: none; }
   #campo-nombre { margin: 12px 0; }
@@ -513,6 +534,9 @@ label[for=comentario] { font-weight: 650; }
   #filtros button { flex: 1 1 20%; }
 }
 @media (max-width: 500px) {
+  .opcion-logo { border-width: 2px; }
+  #tipo-llavero label { padding-inline: 4px; gap: 5px; font-size: .92rem; }
+  #tipo-llavero img { width: 36px; }
   .cabecera { height: 66px; }
   .acciones { gap: 3px; }
   .cabecera .marca, footer .marca { height: 52px; }
@@ -542,7 +566,8 @@ label[for=comentario] { font-weight: 650; }
   .acciones-ficha a, #consultar-favoritos { padding-inline: 10px; gap: 6px; font-size: .95rem; }
   .acciones-ficha .favorito { width: 44px; height: 44px; }
   #descripcion { margin-block: 10px 15px; font-size: .96rem; }
-  #personalizacion { margin-top: 16px; }
+  #personalizacion, #personalizacion:not([hidden]) + #panel-logo { margin-top: 12px; }
+  #personalizacion:not([hidden]) + #panel-logo .adjuntar { padding-block: 10px; }
   .acciones-ficha { margin-block: 20px 10px; }
   .cerrar { top: 9px; right: 9px; width: 38px; height: 38px; }
 }

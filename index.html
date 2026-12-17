@@ -7,11 +7,11 @@
   <meta name="description" content="Explorá ideas de impresión 3D para costura, hogar y escritorio. Consultá por piezas personalizadas con descuento por cantidad en NOED 3D Córdoba.">
   <title>NOED 3D Córdoba · Catálogo de impresión 3D</title>
   <link rel="icon" href="assets/noed-3d-blanco.webp" type="image/webp">
-  <link rel="stylesheet" href="estilos.css?v=resenas">
-  <script src="productos.js?v=llaveros" defer></script>
+  <link rel="stylesheet" href="estilos.css?v=chops">
+  <script src="productos.js?v=chops" defer></script>
   <script src="firebase-config.js" defer></script>
   <script src="resenas.js?v=llavero-negro" defer></script>
-  <script src="catalogo.js?v=llavero-negro" defer></script>
+  <script src="catalogo.js?v=chops" defer></script>
 </head>
 <body id="inicio">
   <svg class="simbolos" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -183,8 +183,8 @@
         <button class="valoracion" aria-haspopup="dialog"></button>
         <strong id="descuento-ficha" hidden><svg aria-hidden="true"><use href="#oferta"/></svg>Descuento por cantidad</strong>
         <fieldset id="tipo-llavero" aria-label="Diseño del llavero" hidden>
-          <label><input type="radio" name="tipo" value="nombres" checked>Nombres</label>
-          <label><input type="radio" name="tipo" value="logos">Logos</label>
+          <label><input type="radio" name="tipo" value="nombres" checked><img src="assets/fotos/llavero.webp?v=negro" width="44" height="44" alt="">Nombres</label>
+          <label><input type="radio" name="tipo" value="logos"><img src="assets/fotos/llavero-logo.webp?v=negro" width="44" height="44" alt="">Logos</label>
         </fieldset>
         <p id="descripcion"></p>
         <label id="campo-nombre" hidden>Nombre
@@ -195,6 +195,9 @@
           <div id="colores"></div>
           <small id="tonos-elegidos" aria-live="polite" hidden></small>
         </fieldset>
+        <label id="personalizacion" hidden>Nombre o número <span>(opcional)</span>
+          <input id="texto" type="text" placeholder="Ej. Agus 22" maxlength="32" autocomplete="off">
+        </label>
         <div id="panel-logo" hidden>
           <div class="archivo">
             <label class="adjuntar">
@@ -211,9 +214,6 @@
           <p id="envio-logo">La imagen queda en tu dispositivo. Al abrir WhatsApp, adjuntala en el chat.</p>
           <button id="compartir-logo" hidden>Compartir imagen y consulta</button>
         </div>
-        <label id="personalizacion">Nombre o iniciales <span>(opcional)</span>
-          <input id="texto" type="text" placeholder="Escribí el texto para la pieza" maxlength="32" autocomplete="off">
-        </label>
         <p id="error-llavero" role="alert" hidden></p>
         <div class="acciones-ficha">
           <a class="boton" id="consultar" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#whatsapp"/></svg>Consultar por WhatsApp</a>

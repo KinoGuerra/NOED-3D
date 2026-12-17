@@ -19,20 +19,24 @@ Abrí [index.html](index.html) con doble clic. La página funciona sin servidor 
 
 ## Consultas
 
-El número de destino se configura una sola vez al principio de [productos.js](productos.js). Al publicar el sitio, ese número será visible. Cada tarjeta usa un [enlace de WhatsApp con mensaje predeterminado](https://faq.whatsapp.com/5913398998672934/?locale=es_LA) para consultar por su modelo. Al abrir la ficha se pueden agregar el color y el texto. El cliente revisa y envía el mensaje desde WhatsApp.
+El número de destino se configura una sola vez al principio de [productos.js](productos.js). Al publicar el sitio, ese número será visible. En «Personalizados», el botón «Personalizar» abre la ficha para elegir opciones antes de consultar. En las demás categorías, «Consultar» abre directamente un [enlace de WhatsApp con mensaje predeterminado](https://faq.whatsapp.com/5913398998672934/?locale=es_LA). El cliente revisa y envía el mensaje desde WhatsApp.
 
 Los favoritos permiten consultar por varias piezas. El navegador guarda solo los identificadores de los modelos. Al recargar se eliminan las opciones de color y los nombres ingresados.
 
 En Personalizados se destaca «Descuento por cantidad» con una consulta directa por WhatsApp. Cada ficha del rubro también muestra el aviso. Si agregás un modelo con esa categoría, se incluye automáticamente.
 
+Para los escudos de los vasos y los logos de los llaveros, el catálogo conserva cada imagen en la pestaña hasta que se quite o se recargue la página. El enlace directo a WhatsApp prepara el texto y el cliente adjunta la imagen en el chat. Si el dispositivo permite compartir archivos, «Compartir imagen y consulta» abre el menú del sistema para elegir WhatsApp y el destinatario.
+
+## Vasos Chop
+
+Las fichas de 500 ml y 1 L permiten elegir el color principal, agregar un nombre o número al dorso y adjuntar un escudo para el frente. Los diseños de Bula Vinaka y Balderramas son ejemplos. Las dos medidas se pueden personalizar.
+
 ## Llaveros
 
-«Llaveros» reúne diseños para elegir, como patita, mate y corazón. En «Personalizados», la pieza con el identificador `llavero` tiene dos opciones.
+«Llaveros» reúne diseños para elegir, como patita, mate y corazón. En «Personalizados», la imagen principal del llavero abre «Nombres» y la miniatura «Tu logo» abre «Logos».
 
 - **Nombres** requiere un nombre y entre uno y cuatro colores. La consulta incluye el nombre y la selección.
 - **Logos** permite adjuntar, revisar, cambiar o quitar una imagen JPG, PNG o WebP. El taller adapta el diseño a cuatro colores. La foto de ejemplo se encuentra en [llavero-logo.webp](assets/fotos/llavero-logo.webp).
-
-El catálogo mantiene el archivo en la pestaña. El enlace directo a WhatsApp prepara la consulta de texto y el cliente adjunta la imagen en el chat. Si el dispositivo permite compartir archivos, «Compartir imagen y consulta» abre el menú del sistema para elegir WhatsApp y el destinatario.
 
 ## Reseñas e Instagram
 

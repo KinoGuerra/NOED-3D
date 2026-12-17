@@ -21,11 +21,12 @@ const productos = [
   },
   {
     id: "vaso-500",
-    nombre: "Vaso personalizado de 500 ml",
+    nombre: "Vaso Chop de 500 ml",
     categoria: "Personalizados",
-    descripcion: "Vaso de medio litro con una funda exterior impresa en 3D y tu nombre en relieve.",
-    colores: ["Rosa", "Menta", "Lila", "Azul"],
-    claves: "500ml medio litro nombre iniciales regalo"
+    descripcion: "Interior de aluminio y asa impresa en 3D. Tu escudo al frente y tu nombre o número al dorso.",
+    imagenAlt: "Frente y dorso del Chop de Bula Vinaka con el escudo AAABV y el número 5 en negro, amarillo y blanco",
+    colores: ["Negro", "Amarillo", "Blanco", "Verde", "Rojo", "Rosa", "Menta", "Lila", "Azul", "Celeste"],
+    claves: "500ml medio litro nombre iniciales regalo vasos chopp chops personalizado equipo club escudo logo número fútbol bula vinaka aaabv"
   },
   {
     id: "dino",
@@ -77,11 +78,12 @@ const productos = [
   },
   {
     id: "vaso-1l",
-    nombre: "Vaso personalizado de 1 L",
+    nombre: "Vaso Chop de 1 L",
     categoria: "Personalizados",
-    descripcion: "Vaso de un litro con asa y funda exterior impresa en 3D. Personalizala con tu nombre en relieve.",
-    colores: ["Menta", "Rosa", "Lila", "Blanco"],
-    claves: "1l un litro 1000 ml 1000ml nombre regalo"
+    descripcion: "Interior de aluminio y asa impresa en 3D. Tu escudo al frente y tu nombre o número al dorso.",
+    imagenAlt: "Frente y dorso del Chop de F. C. Balderramas con el escudo verde y blanco y el número 22",
+    colores: ["Verde", "Blanco", "Negro", "Amarillo", "Rojo", "Rosa", "Menta", "Lila", "Azul", "Celeste"],
+    claves: "1l un litro 1000 ml 1000ml nombre regalo vasos chopp chops personalizado equipo club escudo logo número fútbol balderramas"
   },
   {
     id: "vertical",
