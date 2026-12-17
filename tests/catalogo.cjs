@@ -121,6 +121,9 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
     assert.ok(await page.isVisible("#descuento"));
     await page.click('button.rapida[data-ficha="llavero"]');
     assert.ok(await page.isChecked('[value="nombres"]'));
+    const fotoNombre = await page.getAttribute('.ver[data-ficha="llavero"] img', "src");
+    assert.equal(await page.getAttribute("#foto img", "src"), fotoNombre);
+    assert.match(await page.getAttribute("#foto img", "alt"), /Nombre/);
     await page.fill("#nombre-llavero", "  ");
     await page.click("#consultar");
     assert.match(await page.innerText("#error-llavero"), /nombre/);
@@ -137,6 +140,8 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
     await page.click("#ficha .favorito");
     await page.check('[value="logos"]');
     assert.match(await page.innerText("#descripcion"), /4 colores/);
+    assert.match(await page.getAttribute("#foto img", "src"), /llavero-logo\.webp/);
+    assert.match(await page.getAttribute("#foto img", "alt"), /Tu logo/);
     await page.locator("#foto img").evaluate(img => img.decode());
     assert.ok(await page.isHidden("#grupo-colores"));
     assert.ok(await page.isHidden("#nombre-llavero"));
@@ -158,6 +163,7 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
     await page.setInputFiles("#archivo-logo", "assets/fotos/llavero-logo.webp");
     await page.getByText("llavero-logo.webp", {exact:true}).waitFor();
     await page.check('[value="nombres"]');
+    assert.equal(await page.getAttribute("#foto img", "src"), fotoNombre);
     assert.equal(await consultaFicha(), pedido);
     await page.check('[value="logos"]');
     await page.click("#quitar-logo");

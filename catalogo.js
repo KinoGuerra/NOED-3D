@@ -18,11 +18,15 @@ const favoritos = new Set();
 let categoria = "Todos";
 let actual;
 
+function rutaFoto(id) {
+  return "assets/fotos/" + id + ".webp" + (id.startsWith("llavero") ? "?v=negro" : "");
+}
+
 function imagen(producto, ancho = 627) {
   const foto = new Image(ancho, ancho);
   foto.alt = "";
   foto.loading = "lazy";
-  foto.src = "assets/fotos/" + producto.id + ".webp";
+  foto.src = rutaFoto(producto.id);
   return foto;
 }
 
@@ -195,7 +199,9 @@ function mostrarTipo() {
   const logo = $("#tipo-llavero input:checked").value === "logos";
   $("#campo-nombre").hidden = $("#grupo-colores").hidden = logo;
   $("#panel-logo").hidden = !logo;
-  $("#foto img").src = logo ? "assets/fotos/llavero-logo.webp" : "assets/fotos/llavero.webp";
+  const foto = $("#foto img");
+  foto.src = rutaFoto(logo ? "llavero-logo" : "llavero");
+  foto.alt = logo ? "Llavero circular negro con «Tu logo» en blanco" : "Llavero negro con «Nombre» en letras blancas";
   $("#descripcion").textContent = logo
     ? "Para imprimir el llavero, vamos a adaptar tu logo a 4 colores."
     : actual.descripcion;

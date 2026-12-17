@@ -90,7 +90,7 @@ const resenas = (() => {
     producto = pieza;
     const vista = ++turno;
     $("#producto-resenas").textContent = pieza.nombre;
-    $("#pieza-resenas").src = "assets/fotos/" + pieza.id + ".webp";
+    $("#pieza-resenas").src = rutaFoto(pieza.id);
     pintarResumen($("#promedio"), pieza.id);
     $("#comentarios").replaceChildren();
     $("#reintentar").hidden = $("#sin-resenas").hidden = $("#mas-resenas").hidden = true;
