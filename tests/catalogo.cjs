@@ -1,0 +1,101 @@
+const assert = require("node:assert/strict");
+const { test } = require("node:test");
+const { pathToFileURL } = require("node:url");
+const path = require("node:path");
+const { chromium } = require("playwright");
+
+const inicio = pathToFileURL(path.resolve(__dirname, "../index.html")).href;
+
+for (const [width, height] of [[1440, 900], [390, 844]]) {
+  test("Catálogo y consultas a " + width + " px", async t => {
+    const browser = await chromium.launch({ channel: "chrome" });
+    t.after(() => browser.close());
+    const context = await browser.newContext({ viewport: { width, height }, reducedMotion: "reduce" });
+    const page = await context.newPage();
+    const errores = [];
+    page.setDefaultTimeout(5000);
+    page.on("pageerror", error => errores.push(error.message));
+    // Ninguna consulta de prueba sale del navegador.
+    await context.route(/^https?:/, route => route.fulfill({ body: "Prueba local" }));
+    await page.goto(inicio);
+    const numero = await page.evaluate(() => numeroWhatsApp);
+    function mensaje(url) {
+      const link = new URL(url);
+      assert.match(numero, /^[1-9]\d{7,14}$/);
+      assert.equal(link.origin + link.pathname, "https://wa.me/" + numero);
+      return link.searchParams.get("text");
+    }
+    const nombres = () => page.locator(".nombre").allTextContents();
+    const iniciales = await nombres();
+    assert.equal(iniciales.length, 12);
+    assert.equal(new Set(iniciales).size, iniciales.length);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+    await page.evaluate(() => Promise.all(Array.from(document.images, i => { i.loading = "eager"; return i.decode(); })));
+    for (const logo of await page.locator(".marca img").all()) {
+      assert.equal(await logo.getAttribute("src"), "assets/noed-3d-blanco.webp");
+    }
+    assert.equal(await page.getAttribute('link[rel="icon"]', "href"), "assets/noed-3d-blanco.webp");
+    const fondos = await page.locator(".marca, .portada, #como-pedir").evaluateAll(nodos => nodos.map(n => getComputedStyle(n).backgroundColor));
+    assert.deepEqual(fondos, ["rgb(255, 255, 255)", "rgb(188, 230, 252)", "rgb(188, 230, 252)", "rgb(255, 255, 255)"]);
+    assert.equal(await page.getAttribute(".escena img", "src"), "assets/fotos/portada-celeste.webp");
+    const enlaces = await page.locator(".rapida").evaluateAll(items => items.map(a => a.href));
+    enlaces.forEach((url, i) => assert.ok(mensaje(url).includes(iniciales[i])));
+
+    for (const punto of await page.locator(".punto").all()) {
+      await punto.click();
+      assert.equal(await page.locator("#nombre").textContent(), await punto.textContent());
+      await page.keyboard.press("Escape");
+    }
+    for (const [rubro, total] of Object.entries({Costura: 2, Soportes: 3, Personalizados: 3, Hogar: 2, Articulados: 2, Todos: 12})) {
+      await page.getByRole("button", { name: rubro, exact: true }).click();
+      assert.equal((await nombres()).length, total);
+      assert.equal(await page.isVisible("#descuento"), rubro === "Personalizados");
+      if (rubro === "Personalizados") {
+        assert.equal(await page.textContent("#descuento h3"), "Descuento por cantidad");
+        assert.match(mensaje(await page.getAttribute("#descuento a", "href")), /descuento por cantidad/);
+      }
+    }
+    const az = [...iniciales].sort((a, b) => a.localeCompare(b, "es"));
+    for (const [orden, resultado] of [["az", az], ["za", [...az].reverse()], ["original", iniciales]]) {
+      await page.selectOption("#orden", orden);
+      assert.deepEqual(await nombres(), resultado);
+    }
+    for (const [busqueda, total] of [["soporte pc", 2], ["enebradores", 1], ["TElÉfono", 1], ["ninguno", 0]]) {
+      await page.fill("#buscar", busqueda);
+      assert.equal((await nombres()).length, total);
+    }
+    await page.click("#limpiar");
+    for (const id of ["vaso-1l", "llavero", "celular"]) {
+      await page.click('.ver[data-ficha="' + id + '"]');
+      assert.equal(await page.isVisible("#descuento-ficha"), id !== "celular");
+      await page.keyboard.press("Escape");
+    }
+    await page.click('[data-favorito="celular"]');
+    await page.click('.ver[data-ficha="vaso-500"]');
+    assert.ok(await page.isVisible("#descuento-ficha"));
+    await page.check('#colores [value="Lila"]');
+    await page.fill("#texto", "Mía & Lu + Sol");
+    await page.click("#ficha .favorito");
+    const [navegacion] = await Promise.all([
+      context.waitForEvent("request", { predicate: r => r.isNavigationRequest(), timeout: 5000 }),
+      page.click("#consultar")
+    ]);
+    assert.match(mensaje(navegacion.url()), /Vaso personalizado de 500 ml.*lila.*Mía & Lu \+ Sol/);
+    await page.click("#ficha .cerrar");
+    await page.click("#ver-favoritos");
+    const conjunto = mensaje(await page.getAttribute("#consultar-favoritos", "href"));
+    assert.match(conjunto, /Soporte para celular/);
+    assert.match(conjunto, /500 ml.*Mía & Lu/);
+    await page.reload();
+    await page.click("#ver-favoritos");
+    assert.equal(await page.locator(".miniatura").count(), 2);
+    assert.ok(!mensaje(await page.getAttribute("#consultar-favoritos", "href")).includes("Mía"));
+    await page.click(".quitar");
+    await page.click(".quitar");
+    assert.ok(await page.isVisible("#sin-favoritos"));
+    await page.goto(inicio + "?categoria=Personalizados#catalogo");
+    assert.equal((await nombres()).length, 3);
+    assert.ok(await page.isVisible("#descuento"));
+    assert.deepEqual(errores, []);
+  });
+}

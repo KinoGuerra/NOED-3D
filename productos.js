@@ -1,0 +1,102 @@
+// Para dirigir las consultas a tu WhatsApp, completá el número internacional solo con dígitos.
+const numeroWhatsApp = "5493513013023";
+
+// El id identifica el producto y su imagen en assets/fotos/<id>.webp.
+const productos = [
+  {
+    id: "carretes",
+    nombre: "Organizador de carretes",
+    categoria: "Costura",
+    descripcion: "Tres niveles para tener a la vista hasta 12 carretes de hilo. Podemos adaptar la separación al diámetro de tus carretes.",
+    colores: ["Lila", "Blanco", "Rosa", "Menta"],
+    claves: "hilos bobinas coser porta carretes"
+  },
+  {
+    id: "celular",
+    nombre: "Soporte para celular",
+    categoria: "Soportes",
+    descripcion: "Una base inclinada para seguir una receta o hacer una videollamada. La abertura del frente deja pasar el cable de carga.",
+    colores: ["Naranja", "Negro", "Lila", "Blanco"],
+    claves: "telefono movil smartphone escritorio base"
+  },
+  {
+    id: "vaso-500",
+    nombre: "Vaso personalizado de 500 ml",
+    categoria: "Personalizados",
+    descripcion: "Vaso de medio litro con una funda exterior impresa en 3D y tu nombre en relieve.",
+    colores: ["Rosa", "Menta", "Lila", "Azul"],
+    claves: "500ml medio litro nombre iniciales regalo"
+  },
+  {
+    id: "dino",
+    nombre: "Dinosaurio articulado",
+    categoria: "Articulados",
+    descripcion: "Un pequeño estegosaurio con cuerpo y cola móviles. Elegí el color principal y contanos qué otro tono querés para las placas del lomo.",
+    colores: ["Menta", "Naranja", "Lila", "Azul"],
+    claves: "figura dino flexi juguete estegosaurio"
+  },
+  {
+    id: "notebook",
+    nombre: "Soporte inclinado para notebook",
+    categoria: "Soportes",
+    descripcion: "Dos apoyos independientes para elevar la parte trasera de la notebook. Para ajustar la inclinación, indicá el modelo de tu equipo y la altura que buscás.",
+    colores: ["Azul", "Negro", "Blanco", "Naranja"],
+    claves: "pc 1 computadora portatil laptop elevador base"
+  },
+  {
+    id: "enhebradores",
+    nombre: "Enhebradores de agujas",
+    categoria: "Costura",
+    descripcion: "Mangos con relieve y un lazo de alambre para pasar el hilo por el ojo de la aguja. Podés pedir un juego y combinar colores.",
+    colores: ["Lila", "Naranja", "Menta", "Rosa"],
+    claves: "enebradores aguja hilo coser enhebrar"
+  },
+  {
+    id: "florero",
+    nombre: "Florero espiral",
+    categoria: "Hogar",
+    descripcion: "Las estrías en espiral recorren el florero desde la base hasta el cuello. Pensado para flores secas. Podés elegir la altura según el ramo.",
+    colores: ["Naranja", "Blanco", "Violeta", "Menta"],
+    claves: "jarron decoracion flores floreros"
+  },
+  {
+    id: "llavero",
+    nombre: "Llavero con nombre",
+    categoria: "Personalizados",
+    descripcion: "Letras en relieve sobre una base que sigue el contorno de tu nombre. Elegí el color de fondo.",
+    colores: ["Violeta", "Rosa", "Azul", "Negro"],
+    claves: "souvenir regalo nombre iniciales llaves"
+  },
+  {
+    id: "pulpo",
+    nombre: "Pulpo articulado",
+    categoria: "Articulados",
+    descripcion: "Ocho tentáculos con segmentos móviles para acomodarlos en distintas posiciones. Podés pedirlo en otro tamaño para tu escritorio.",
+    colores: ["Violeta", "Rosa", "Menta", "Azul"],
+    claves: "figura flexi juguete pulpito"
+  },
+  {
+    id: "vaso-1l",
+    nombre: "Vaso personalizado de 1 L",
+    categoria: "Personalizados",
+    descripcion: "Vaso de un litro con asa y funda exterior impresa en 3D. Personalizala con tu nombre en relieve.",
+    colores: ["Menta", "Rosa", "Lila", "Blanco"],
+    claves: "1l un litro 1000 ml 1000ml nombre regalo"
+  },
+  {
+    id: "vertical",
+    nombre: "Soporte vertical para notebook",
+    categoria: "Soportes",
+    descripcion: "Una base para guardar la notebook cerrada y liberar lugar en la mesa. Para adaptar la ranura, indicá el grosor de tu equipo con la tapa cerrada.",
+    colores: ["Negro", "Blanco", "Azul", "Lila"],
+    claves: "pc 2 computadora portatil laptop escritorio base"
+  },
+  {
+    id: "maceta",
+    nombre: "Maceta sonriente",
+    categoria: "Hogar",
+    descripcion: "Una maceta con forma de personaje sentado para tu suculenta. Contanos el diámetro de la planta y si necesitás un orificio de drenaje.",
+    colores: ["Blanco", "Lila", "Menta", "Rosa"],
+    claves: "planta suculenta macetita decoracion macetero"
+  }
+];

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Explorá ideas de impresión 3D para costura, hogar y escritorio. Consultá por piezas personalizadas con descuento por cantidad en NOED 3D Córdoba.">
+  <title>NOED 3D Córdoba · Catálogo de impresión 3D</title>
+  <link rel="icon" href="assets/noed-3d-blanco.webp" type="image/webp">
+  <link rel="stylesheet" href="estilos.css">
+  <script src="productos.js" defer></script>
+  <script src="catalogo.js" defer></script>
+</head>
+<body id="inicio">
+  <svg class="simbolos" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="corazon" viewBox="0 0 24 24"><path d="M20.6 5.9a5.5 5.5 0 0 0-7.8 0l-.8.8-.8-.8a5.5 5.5 0 1 0-7.8 7.8L12 22l8.6-8.3a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+    <symbol id="whatsapp" viewBox="0 0 24 24">
+      <path d="M3.9 16.7a9.6 9.6 0 1 1 3.5 3.5L2 21.7z"/>
+      <path fill="currentColor" stroke="none" d="M8.55 6.7c-.48 0-.88.1-1.4.72-.47.56-.82 1.24-.82 2.2 0 1.16.79 2.63 1.99 4.04 1.33 1.57 2.66 2.6 4.59 3.31 1.29.48 2.52.64 3.47.2 1.02-.48 1.58-1.33 1.58-2.41 0-.31-.15-.45-.43-.59l-2.52-1.22c-.39-.19-.58-.07-.8.25l-.93 1.14c-.16.2-.36.23-.62.1a8.35 8.35 0 0 1-3.52-3.07c-.14-.23-.09-.4.06-.58l.81-1.02c.16-.22.19-.4.08-.67l-.94-2.13c-.1-.19-.3-.27-.6-.27Z"/>
+    </symbol>
+    <symbol id="abajo" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+    <symbol id="mas" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="lupa" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="ordenar" viewBox="0 0 24 24"><path d="M7 20V4M3 8l4-4 4 4m6-4v16m-4-4 4 4 4-4"/></symbol>
+    <symbol id="desplegar" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="cerrar" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="todos" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="7" height="7" rx="1.7"/><rect x="14" y="3" width="7" height="7" rx="1.7"/>
+      <rect x="3" y="14" width="7" height="7" rx="1.7"/><rect x="14" y="14" width="7" height="7" rx="1.7"/>
+    </symbol>
+    <symbol id="costura" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3.3"/><circle cx="6" cy="18" r="3.3"/><path d="m8.5 8.2 12.2 11.4M8.5 15.8 20.7 4.4"/></symbol>
+    <symbol id="soportes" viewBox="0 0 24 24"><rect x="3.9" y="4.5" width="16.2" height="11.4" rx="1.6"/><path d="m4.2 15.6-2.6 3.1A.8.8 0 0 0 2.2 20h19.6a.8.8 0 0 0 .6-1.3l-2.6-3.1"/></symbol>
+    <symbol id="personalizados" viewBox="0 0 24 24"><path d="M9.5 3 12 10l6.5 2.5L12 15l-2.5 7L7 15 .9 12.5 7 10zM19 1.5v6M16 4.5h6M19.5 17v4M17.5 19h4"/></symbol>
+    <symbol id="hogar" viewBox="0 0 24 24"><path d="M3 10 12 2.7 21 10v9.2a1.8 1.8 0 0 1-1.8 1.8H15v-7H9v7H4.8A1.8 1.8 0 0 1 3 19.2z"/></symbol>
+    <symbol id="articulados" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 20V12L3 7m9 5 9-5M7.5 4.5l9 5"/></symbol>
+    <symbol id="oferta" viewBox="0 0 24 24">
+      <path d="M3 11.2V5a2 2 0 0 1 2-2h6.2a2 2 0 0 1 1.42.59l8.1 8.1a2 2 0 0 1 0 2.82l-6.21 6.21a2 2 0 0 1-2.82 0l-8.1-8.1A2 2 0 0 1 3 11.2Z"/>
+      <circle cx="7.4" cy="7.4" r="1.2"/>
+    </symbol>
+  </svg>
+
+  <a class="saltar" href="#catalogo">Saltar al catálogo</a>
+  <header class="cabecera ancho">
+    <a class="marca" href="#inicio" aria-label="NOED 3D Córdoba, inicio">
+      <img src="assets/noed-3d-blanco.webp" width="1254" height="1254" alt="NOED 3D Córdoba">
+    </a>
+    <nav id="navegacion" aria-label="Principal">
+      <a href="#catalogo" aria-current="location">Catálogo</a>
+      <a href="#como-pedir">Cómo pedir</a>
+      <a href="#preguntas">Preguntas frecuentes</a>
+    </nav>
+    <div class="acciones">
+      <button class="icono guardados" id="ver-favoritos" aria-label="Ver favoritos" title="Favoritos" aria-haspopup="dialog">
+        <svg aria-hidden="true"><use href="#corazon"/></svg><span hidden></span>
+      </button>
+      <a class="boton oscuro contacto" data-whatsapp="¡Hola, NOED 3D! Quería hacer una consulta sobre impresiones 3D." target="_blank" rel="noopener noreferrer">
+        <svg aria-hidden="true"><use href="#whatsapp"/></svg>WhatsApp
+      </a>
+      <button id="abrir-menu" class="icono" aria-label="Menú" aria-expanded="false" aria-controls="navegacion"><svg aria-hidden="true"><use href="#menu"/></svg></button>
+    </div>
+  </header>
+
+  <main class="ancho">
+    <section class="portada" aria-labelledby="titulo">
+      <div class="presentacion">
+        <h1 id="titulo">Impresión 3D<br><span>a tu medida.</span></h1>
+        <p>Piezas para organizar, decorar y regalar.<br>Elegí tu modelo y personalizalo.</p>
+        <a class="boton violeta explorar" href="#catalogo">Explorar catálogo <svg aria-hidden="true"><use href="#abajo"/></svg></a>
+      </div>
+      <div class="escena">
+        <img src="assets/fotos/portada-celeste.webp" alt="Pulpo articulado violeta, florero naranja y maceta sonriente con una suculenta" width="2100" height="749" fetchpriority="high">
+        <button class="punto" data-ficha="pulpo"><svg aria-hidden="true"><use href="#mas"/></svg><span>Pulpo articulado</span></button>
+        <button class="punto" data-ficha="florero"><svg aria-hidden="true"><use href="#mas"/></svg><span>Florero espiral</span></button>
+        <button class="punto" data-ficha="maceta"><svg aria-hidden="true"><use href="#mas"/></svg><span>Maceta sonriente</span></button>
+      </div>
+    </section>
+
+    <section id="catalogo" aria-labelledby="titulo-catalogo">
+      <div class="encabezado">
+        <h2 id="titulo-catalogo">Catálogo</h2>
+        <span id="cantidad" role="status"></span>
+      </div>
+      <label class="busqueda">
+        <svg aria-hidden="true"><use href="#lupa"/></svg>
+        <input type="search" id="buscar" aria-label="Buscar productos" placeholder="Buscar productos…" autocomplete="off">
+      </label>
+      <div id="filtros" role="group" aria-label="Categorías"></div>
+      <label class="orden">
+        <svg aria-hidden="true"><use href="#ordenar"/></svg>
+        <select id="orden" aria-label="Orden de los productos">
+          <option value="original">Destacados</option>
+          <option value="az">Nombre A–Z</option>
+          <option value="za">Nombre Z–A</option>
+        </select>
+        <svg aria-hidden="true"><use href="#desplegar"/></svg>
+      </label>
+      <div class="resultados">
+        <div id="descuento" hidden>
+          <svg aria-hidden="true"><use href="#oferta"/></svg>
+          <div>
+            <h3>Descuento por cantidad</h3>
+            <p>Contanos qué producto querés y cuántas unidades necesitás.</p>
+          </div>
+          <a class="boton oscuro" data-whatsapp="¡Hola, NOED 3D! Me interesan los productos personalizados. ¿Cómo funciona el descuento por cantidad?" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true"><use href="#whatsapp"/></svg>Consultar descuento
+          </a>
+        </div>
+        <ul id="productos" aria-label="Productos"></ul>
+      </div>
+      <div class="vacio" id="sin-resultados" hidden>
+        <h3>No encontramos ese producto</h3>
+        <p>Probá con otro nombre o buscá en todas las categorías.</p>
+        <button class="boton violeta" id="limpiar">Ver todos los productos</button>
+      </div>
+      <noscript>Activá JavaScript en tu navegador para ver los productos.</noscript>
+    </section>
+
+    <section id="como-pedir" class="pedido">
+      <div>
+        <h2>Cómo pedir</h2>
+        <p>Abrí la ficha de la pieza que te guste, elegí el color y tocá <strong>Consultar por WhatsApp</strong>. Se abre un mensaje con tu selección. Podés agregar medidas y cantidades antes de enviarlo.</p>
+      </div>
+      <a class="boton oscuro" data-whatsapp="¡Hola, NOED 3D! Tengo una idea para imprimir en 3D. ¿Podemos ver si se puede hacer y cuánto costaría?" target="_blank" rel="noopener noreferrer">
+        <svg aria-hidden="true"><use href="#whatsapp"/></svg>Consultar por otro diseño
+      </a>
+    </section>
+    <section id="preguntas" class="preguntas">
+      <h2>Preguntas frecuentes</h2>
+      <div>
+        <details>
+          <summary>¿Cuánto cuesta cada pieza?</summary>
+          <p>El precio depende del modelo, el tamaño y la cantidad. Consultá por WhatsApp desde la ficha para pedir un presupuesto.</p>
+        </details>
+        <details>
+          <summary>¿Puedo pedir otro color o tamaño?</summary>
+          <p>Sí. Sumá a tu mensaje el color que buscás y las medidas en centímetros. Confirmamos las opciones disponibles antes de imprimir.</p>
+        </details>
+        <details>
+          <summary>¿Cómo consulto por varias piezas?</summary>
+          <p>Tocá el corazón de cada producto y abrí tus favoritos desde el menú superior. Ahí podés consultar por todos juntos.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer class="ancho">
+    <a href="#inicio" class="marca" aria-label="NOED 3D Córdoba, volver al inicio"><img src="assets/noed-3d-blanco.webp" alt="NOED 3D Córdoba" width="1254" height="1254"></a>
+    <p>Modelos e imágenes ilustrativos. Colores y medidas a confirmar.</p>
+    <a href="#inicio" class="subir">Volver arriba <svg aria-hidden="true"><use href="#abajo"/></svg></a>
+  </footer>
+
+  <dialog id="ficha" aria-labelledby="nombre">
+    <button class="icono cerrar" aria-label="Cerrar ficha" autofocus><svg aria-hidden="true"><use href="#cerrar"/></svg></button>
+    <div class="detalle">
+      <div id="foto"></div>
+      <div class="informacion">
+        <h2 id="nombre"></h2>
+        <strong id="descuento-ficha" hidden><svg aria-hidden="true"><use href="#oferta"/></svg>Descuento por cantidad</strong>
+        <p id="descripcion"></p>
+        <fieldset>
+          <legend>Color para consultar <span id="color-elegido"></span></legend>
+          <div id="colores"></div>
+        </fieldset>
+        <label id="personalizacion">Nombre o iniciales <span>(opcional)</span>
+          <input id="texto" type="text" placeholder="Escribí el texto para la pieza" maxlength="32" autocomplete="off">
+        </label>
+        <div class="acciones-ficha">
+          <a class="boton violeta" id="consultar" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#whatsapp"/></svg>Consultar por WhatsApp</a>
+          <button class="icono favorito"><svg aria-hidden="true"><use href="#corazon"/></svg></button>
+        </div>
+        <small>Imagen ilustrativa. Colores a confirmar.</small>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="favoritos" aria-labelledby="titulo-favoritos">
+    <button class="icono cerrar" aria-label="Cerrar favoritos" autofocus><svg aria-hidden="true"><use href="#cerrar"/></svg></button>
+    <h2 id="titulo-favoritos">Favoritos</h2>
+    <div class="vacio" id="sin-favoritos">
+      <p>Tocá el corazón de una pieza para guardarla y consultarla más tarde.</p>
+      <button class="boton violeta" id="volver-catalogo">Explorar catálogo</button>
+    </div>
+    <ul id="lista-favoritos"></ul>
+    <a class="boton violeta" id="consultar-favoritos" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#whatsapp"/></svg>Consultar por WhatsApp</a>
+    <small id="aviso-local" hidden>El navegador bloqueó el almacenamiento. Los favoritos durarán hasta que cierres esta página.</small>
+  </dialog>
+  <template id="modelo-tarjeta">
+    <li class="producto">
+      <button class="ver" aria-haspopup="dialog">
+        <span class="imagen"></span>
+        <span class="nombre"></span>
+      </button>
+      <button class="icono favorito"><svg aria-hidden="true"><use href="#corazon"/></svg></button>
+      <div class="pie-producto">
+        <span class="rubro"></span>
+        <a class="rapida" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#whatsapp"/></svg>Consultar</a>
+      </div>
+    </li>
+  </template>
+</body>
+</html>

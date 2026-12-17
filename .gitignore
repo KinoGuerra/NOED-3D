@@ -1,0 +1,18 @@
+# Herramientas, documentos de trabajo y capturas locales
+.agents/
+.impeccable/
+DESIGN.md
+PRODUCT.md
+
+# Instrucciones de generación y variantes que no usa el sitio
+assets/**/*.webp.json
+assets/noed-3d.webp
+assets/noed-3d-circular.webp
+assets/fotos/portada.webp
+
+.env
+.env.*
+node_modules/
+dist/
+Thumbs.db
+.DS_Store
