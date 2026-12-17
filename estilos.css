@@ -87,6 +87,9 @@ nav [aria-current]::after {
   background: var(--celeste-activo);
 }
 .acciones { gap: 16px; }
+.instagram { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: #000; }
+.instagram svg { width: 24px; height: 24px; stroke-width: 2; transition: transform .28s var(--suave); }
+.instagram:is(:hover, :focus-visible, :active) svg { stroke: url(#color-instagram); transform: scale(1.28); }
 .guardados { position: relative; }
 .guardados svg { width: 24px; height: 24px; stroke-width: 1.8; }
 .guardados span {
@@ -327,6 +330,56 @@ small { display: block; color: var(--secundario); font-size: .82rem; }
 #consultar-favoritos { width: 100%; margin-top: 26px; }
 #aviso-local { margin-top: 12px; }
 
+/* Valoraciones */
+.valoracion, .estrellas, #puntuar, .cabecera-resenas, .mi-cuenta { display: flex; align-items: center; }
+.valoracion { gap: 8px; font-size: .9rem; color: var(--secundario); line-height: 1.3; }
+button.valoracion { padding-block: 7px; width: fit-content; }
+button.valoracion:hover, .enlace { color: var(--celeste-oscuro); text-decoration: underline; text-underline-offset: 4px; }
+.estrellas { gap: 2px; }
+.estrellas svg { width: 16px; height: 16px; stroke-width: 1.6; }
+.estrellas .llena { stroke: var(--celeste-oscuro); fill: var(--celeste-activo); }
+.estrellas .media { stroke: var(--celeste-oscuro); fill: url(#media-estrella); }
+#ficha .valoracion + #descuento-ficha { margin-top: 3px; }
+#resenas { width: 580px; padding: 32px; }
+.cabecera-resenas { gap: 16px; margin-right: 26px; }
+#pieza-resenas { border-radius: 12px; }
+#producto-resenas { font-weight: 600; margin: 5px 0; }
+#acceso, #mi-resena { margin-top: 24px; border-block: 1px solid var(--borde); padding-block: 20px; }
+#entrar { margin-top: 12px; }
+.mi-cuenta { gap: 10px; flex-wrap: wrap; justify-content: space-between; }
+#mi-nombre { overflow-wrap: anywhere; }
+.enlace { font-size: .95rem; font-weight: 600; padding-block: 8px; }
+.enlace:hover { color: var(--tinta); }
+#editar-resena { min-width: 0; margin-top: 14px; }
+#puntuar { margin-bottom: 12px; width: fit-content; color: var(--secundario); }
+#puntuar label { position: relative; display: grid; place-items: center; width: 43px; height: 44px; }
+#puntuar input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; }
+#puntuar label:has(:focus-visible) { outline: 2px solid var(--celeste-oscuro); border-radius: 6px; }
+#puntuar svg { width: 32px; height: 32px; stroke-width: 1.5; }
+#puntuar label:has(:checked, ~ label :checked) svg { fill: var(--celeste-activo); stroke: var(--celeste-oscuro); }
+@media (hover: hover) {
+  #puntuar:hover label svg { fill: none; stroke: var(--secundario); }
+  #puntuar:hover label:is(:hover, :has(~ label:hover)) svg { fill: var(--celeste-activo); stroke: var(--celeste-oscuro); }
+}
+label[for=comentario] { font-weight: 650; }
+#comentario { display: block; padding: 10px 12px; font: inherit; color: inherit; border: 1px solid var(--borde); border-radius: 10px; margin: 6px 0 12px; width: 100%; resize: vertical; }
+#sumar-fotos { font-size: .95rem; padding-block: 10px; }
+#editar-resena small { margin: 10px 0 14px; }
+#estado-resena:not(:empty), #sin-resenas { margin-top: 18px; }
+#estado-resena { font-weight: 600; }
+#sin-resenas { color: var(--secundario); }
+#comentarios li { padding-block: 18px; border-bottom: 1px solid var(--borde); overflow-wrap: anywhere; }
+#comentarios small { display: inline-block; margin-left: 10px; }
+#comentarios .estrellas { margin: 6px 0 10px; }
+#comentarios p { white-space: pre-line; }
+.foto-resena { position: relative; margin: 10px 8px 0 0; cursor: zoom-in; border-radius: 10px; }
+.foto-resena img { border-radius: inherit; height: 76px; object-fit: cover; }
+#mis-fotos .foto-resena { margin: 0 8px 10px 0; cursor: pointer; }
+.foto-resena svg { position: absolute; top: 3px; right: 3px; border-radius: 50%; background: white; padding: 3px; width: 24px; height: 24px; }
+#ampliar-foto img { max-height: 90dvh; object-fit: contain; }
+#ampliar-foto { min-width: 120px; min-height: 100px; }
+#resenas :disabled { cursor: wait; opacity: .65; }
+
 /* Llavero personalizado */
 #tipo-llavero { display: flex; gap: 4px; margin-top: 18px; background: var(--celeste-claro); padding: 4px; border-radius: 30px; }
 #tipo-llavero label { position: relative; flex: 1; padding: 9px; text-align: center; font-weight: 650; border-radius: 24px; }
@@ -361,6 +414,7 @@ small { display: block; color: var(--secundario); font-size: .82rem; }
   .acciones { gap: 8px; }
 }
 @media (max-width: 1000px) {
+  .cabecera .instagram { margin-right: -6px; }
   .presentacion { padding-left: 4cqw; min-height: 32cqw; gap: 12px; }
   .presentacion p { font-size: 1.73cqw; }
   .explorar { min-height: 42px; padding: 10px 18px; font-size: .94rem; }
@@ -475,7 +529,15 @@ small { display: block; color: var(--secundario); font-size: .82rem; }
   #filtros button { grid-column: span 3; gap: 5px; font-size: .83rem; }
   #filtros button:nth-child(-n+3) { grid-column: span 2; }
   #filtros svg { width: 16px; height: 16px; }
-  .informacion, #favoritos { padding: 24px 20px; }
+  .informacion, #favoritos, #resenas { padding: 24px 20px; }
+  #pieza-resenas { width: 56px; }
+  .cabecera-resenas { gap: 10px; margin-right: 0; }
+  .cabecera-resenas h2 { font-size: 1.55rem; }
+  #producto-resenas { margin-right: 18px; }
+  .valoracion { gap: 5px; font-size: .8rem; }
+  .estrellas { gap: 1px; }
+  .estrellas svg { width: 14px; height: 14px; }
+  .producto .valoracion { flex-wrap: wrap; padding-block: 4px 8px; }
   .acciones-ficha { gap: 6px; }
   .acciones-ficha a, #consultar-favoritos { padding-inline: 10px; gap: 6px; font-size: .95rem; }
   .acciones-ficha .favorito { width: 44px; height: 44px; }

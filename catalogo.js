@@ -80,6 +80,7 @@ function pintarCatalogo() {
     tarjeta.querySelector(".ver").dataset.ficha = p.id;
     tarjeta.querySelector(".imagen").append(imagen(p));
     tarjeta.querySelector(".nombre").textContent = p.nombre;
+    resenas.vincular(tarjeta.querySelector(".valoracion"), p);
     tarjeta.querySelector(".rubro").textContent = p.categoria;
     tarjeta.querySelector(".favorito").dataset.favorito = p.id;
     const enlace = tarjeta.querySelector(".rapida");
@@ -155,6 +156,7 @@ function abrirFicha(p) {
   const seleccion = elecciones.get(p.id);
   $("#foto").replaceChildren(imagen(p));
   $("#nombre").textContent = p.nombre;
+  resenas.vincular($("#ficha .valoracion"), p);
   $("#descripcion").textContent = p.descripcion;
   $("#ficha .favorito").dataset.favorito = p.id;
   const personalizado = p.categoria === "Personalizados";

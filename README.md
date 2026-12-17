@@ -15,6 +15,7 @@ Abrí [index.html](index.html) con doble clic. La página funciona sin servidor 
 3. Guardá una foto cuadrada en `assets/fotos/` con ese identificador y la extensión `.webp`. Por ejemplo, la imagen de `carretes` es [carretes.webp](assets/fotos/carretes.webp).
 4. Completá el nombre, la categoría, la descripción, los colores y las palabras de búsqueda. El primer color es el predeterminado para las piezas de un solo color. La paleta de filamentos se define en [catalogo.js](catalogo.js).
 5. Guardá los cambios y actualizá el navegador. Si reemplazás la foto de portada, revisá los tres botones con `data-ficha` en el HTML y sus posiciones en [estilos.css](estilos.css).
+6. Para habilitar reseñas en un modelo nuevo, agregá también su identificador a la lista de productos en [firestore.rules](firestore.rules) y publicá las reglas con el comando de abajo.
 
 ## Consultas
 
@@ -33,11 +34,27 @@ En Personalizados se destaca «Descuento por cantidad» con una consulta directa
 
 El catálogo mantiene el archivo en la pestaña. El enlace directo a WhatsApp prepara la consulta de texto y el cliente adjunta la imagen en el chat. Si el dispositivo permite compartir archivos, «Compartir imagen y consulta» abre el menú del sistema para elegir WhatsApp y el destinatario.
 
+## Reseñas e Instagram
+
+Cada ficha y tarjeta tiene un acceso a las reseñas. La puntuación es el promedio de las valoraciones reales de 1 a 5. El catálogo solo pide las puntuaciones al abrirse. Descarga los comentarios y fotos de a seis reseñas al entrar en cada producto.
+
+La lectura es pública. Para escribir, el cliente inicia sesión con Google. Cada cuenta puede publicar una reseña por producto, actualizarla o eliminarla. La reseña incluye el nombre de Google, el puntaje, un comentario de hasta 1000 caracteres y hasta tres imágenes. El navegador las convierte a JPEG de hasta 220 000 bytes cada una antes de enviarlas. El catálogo no guarda el correo en las reseñas.
+
+El proyecto [noed-3d-cordoba](https://console.firebase.google.com/project/noed-3d-cordoba/overview) usa Firebase Authentication y Cloud Firestore. En Firestore las reseñas están en `productos/{id}/opiniones/{uid}`. Desde la consola del proyecto se pueden revisar y eliminar publicaciones. [firebase-config.js](firebase-config.js) contiene la configuración pública de la aplicación web. Las reglas verifican el proveedor, el autor, los campos y los límites en el servidor. Para publicarlas, usá una sesión de Firebase CLI con permisos en el proyecto.
+
+```sh
+firebase deploy --only firestore:rules --project noed-3d-cordoba
+```
+
+El acceso con Google está habilitado para `kinoguerra.github.io`. Si cambia el dominio, agregá el nuevo en Authentication → Configuración → Dominios autorizados. Al abrir `index.html` con doble clic se puede explorar el catálogo sin sesión. Para usar las reseñas hay que abrir la versión en línea.
+
+El encabezado y el pie enlazan a [@noed.3d](https://www.instagram.com/noed.3d). Al cambiar la cuenta, actualizá ambos enlaces en el HTML.
+
 ## Publicación en GitHub Pages
 
 GitHub Pages publica la raíz de la rama `main`. Al subir cambios a esa rama se actualiza el catálogo. Podés seguir el despliegue en [Actions](https://github.com/KinoGuerra/NOED-3D/actions).
 
-El sitio usa `index.html`, `estilos.css`, `catalogo.js`, `productos.js` y la carpeta `assets/`. Mantené las rutas relativas para que los archivos se carguen bajo `/NOED-3D/`.
+El sitio usa `index.html`, `estilos.css`, `catalogo.js`, `productos.js`, `firebase-config.js`, `resenas.js` y la carpeta `assets/`. Mantené las rutas relativas para que los archivos se carguen bajo `/NOED-3D/`.
 
 ## Recursos
 
@@ -46,3 +63,9 @@ El sitio usa el [logo de NOED 3D Córdoba](assets/noed-3d-blanco.webp) con relle
 ## Pruebas
 
 La prueba opcional usa Node.js, Chrome y Playwright. Con Playwright disponible, ejecutá `node --test tests/catalogo.cjs` desde la raíz del proyecto. Verifica la navegación, la búsqueda, el orden, los favoritos, la personalización de llaveros y los enlaces en escritorio y móvil. Intercepta las consultas y simula el menú de compartir para que los datos de prueba queden en el navegador.
+
+Para probar las reseñas con dos usuarios simulados usá Firebase CLI, Java 21 y una conexión para cargar el SDK web. El comando usa un proyecto de demostración local sin acceder a los datos publicados.
+
+```sh
+firebase emulators:exec --only auth,firestore --project demo-noed-3d "node --test tests/resenas.cjs"
+```

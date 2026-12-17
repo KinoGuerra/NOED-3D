@@ -12,6 +12,10 @@ assets/fotos/portada.webp
 
 .env
 .env.*
+.firebase/
+firebase-debug*.log
+*-debug.log
+firebase.auth.local.json
 node_modules/
 dist/
 Thumbs.db

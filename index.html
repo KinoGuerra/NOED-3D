@@ -7,12 +7,24 @@
   <meta name="description" content="Explorá ideas de impresión 3D para costura, hogar y escritorio. Consultá por piezas personalizadas con descuento por cantidad en NOED 3D Córdoba.">
   <title>NOED 3D Córdoba · Catálogo de impresión 3D</title>
   <link rel="icon" href="assets/noed-3d-blanco.webp" type="image/webp">
-  <link rel="stylesheet" href="estilos.css?v=llaveros">
+  <link rel="stylesheet" href="estilos.css?v=resenas">
   <script src="productos.js?v=llaveros" defer></script>
-  <script src="catalogo.js?v=llaveros" defer></script>
+  <script src="firebase-config.js" defer></script>
+  <script src="resenas.js" defer></script>
+  <script src="catalogo.js?v=resenas" defer></script>
 </head>
 <body id="inicio">
   <svg class="simbolos" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <radialGradient id="color-instagram" cx="18%" cy="98%" r="106%">
+      <stop stop-color="#ffcf55"/><stop offset=".32" stop-color="#ff6428"/>
+      <stop offset=".65" stop-color="#df1469"/><stop offset="1" stop-color="#7639c9"/>
+    </radialGradient>
+    <symbol id="instagram" viewBox="0 0 24 24">
+      <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/>
+      <circle cx="12" cy="12" r="4.5"/><circle cx="17.6" cy="6.4" r=".45"/>
+    </symbol>
+    <symbol id="estrella" viewBox="0 0 24 24"><path d="m12 2 3.1 6.4 7.1 1-5.2 5.1 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5.2-5.1 7.1-1Z"/></symbol>
+    <linearGradient id="media-estrella"><stop offset=".5" stop-color="var(--celeste-activo)"/><stop offset=".5" stop-color="white"/></linearGradient>
     <symbol id="corazon" viewBox="0 0 24 24"><path d="M20.6 5.9a5.5 5.5 0 0 0-7.8 0l-.8.8-.8-.8a5.5 5.5 0 1 0-7.8 7.8L12 22l8.6-8.3a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
     <symbol id="whatsapp" viewBox="0 0 24 24">
       <path d="M3.9 16.7a9.6 9.6 0 1 1 3.5 3.5L2 21.7z"/>
@@ -56,6 +68,9 @@
       <a href="#preguntas">Preguntas frecuentes</a>
     </nav>
     <div class="acciones">
+      <a class="instagram" href="https://www.instagram.com/noed.3d" target="_blank" rel="noopener noreferrer" aria-label="NOED 3D en Instagram">
+        <svg aria-hidden="true"><use href="#instagram"/></svg>
+      </a>
       <button class="icono guardados" id="ver-favoritos" aria-label="Ver favoritos" title="Favoritos" aria-haspopup="dialog">
         <svg aria-hidden="true"><use href="#corazon"/></svg><span hidden></span>
       </button>
@@ -151,7 +166,12 @@
   <footer class="ancho">
     <a href="#inicio" class="marca" aria-label="NOED 3D Córdoba, volver al inicio"><img src="assets/noed-3d-blanco.webp" alt="NOED 3D Córdoba" width="1254" height="1254"></a>
     <p>Modelos e imágenes ilustrativos. Colores y medidas a confirmar.</p>
-    <a href="#inicio" class="subir">Volver arriba <svg aria-hidden="true"><use href="#abajo"/></svg></a>
+    <div class="acciones">
+      <a class="instagram" href="https://www.instagram.com/noed.3d" target="_blank" rel="noopener noreferrer" aria-label="NOED 3D en Instagram">
+        <svg aria-hidden="true"><use href="#instagram"/></svg>
+      </a>
+      <a href="#inicio" class="subir">Volver arriba <svg aria-hidden="true"><use href="#abajo"/></svg></a>
+    </div>
   </footer>
 
   <dialog id="ficha" aria-labelledby="nombre">
@@ -160,6 +180,7 @@
       <div id="foto"></div>
       <div class="informacion">
         <h2 id="nombre"></h2>
+        <button class="valoracion" aria-haspopup="dialog"></button>
         <strong id="descuento-ficha" hidden><svg aria-hidden="true"><use href="#oferta"/></svg>Descuento por cantidad</strong>
         <fieldset id="tipo-llavero" aria-label="Diseño del llavero" hidden>
           <label><input type="radio" name="tipo" value="nombres" checked>Nombres</label>
@@ -202,6 +223,53 @@
       </div>
     </div>
   </dialog>
+  <dialog id="resenas" aria-labelledby="titulo-resenas">
+    <button class="icono cerrar" aria-label="Cerrar reseñas" autofocus><svg aria-hidden="true"><use href="#cerrar"/></svg></button>
+    <div class="cabecera-resenas">
+      <img id="pieza-resenas" width="76" height="76" alt="" src="assets/noed-3d-blanco.webp">
+      <div>
+        <h2 id="titulo-resenas">Reseñas</h2>
+        <p id="producto-resenas"></p>
+        <div id="promedio" class="valoracion"></div>
+      </div>
+    </div>
+    <div id="acceso">
+      <p>Para dejar una reseña, iniciá sesión con Google.</p>
+      <button id="entrar" class="boton oscuro" disabled>Iniciar sesión con Google</button>
+    </div>
+    <form id="mi-resena" hidden>
+      <div class="mi-cuenta">
+        <strong id="mi-nombre"></strong>
+        <button class="enlace" type="button" id="salir">Cerrar sesión</button>
+      </div>
+      <fieldset id="editar-resena">
+        <legend>Tu valoración</legend>
+        <div id="puntuar"></div>
+        <label for="comentario">Tu reseña</label>
+        <textarea id="comentario" rows="3" maxlength="1000" placeholder="¿Qué te pareció tu pedido?" required></textarea>
+        <div id="mis-fotos"></div>
+        <label id="sumar-fotos" class="adjuntar">
+          <svg aria-hidden="true"><use href="#adjuntar"/></svg>
+          Fotos o capturas de tu pedido
+          <input id="fotos-resena" type="file" multiple accept="image/jpeg,image/png,image/webp">
+        </label>
+        <small>Hasta 3 imágenes JPG, PNG o WebP. Tu nombre, reseña y fotos serán públicos. Evitá mostrar datos personales.</small>
+        <div class="mi-cuenta">
+          <button class="boton" id="publicar">Publicar reseña</button>
+          <button class="enlace" id="borrar" type="button" hidden>Eliminar mi reseña</button>
+        </div>
+      </fieldset>
+    </form>
+    <p id="estado-resena" role="status"></p>
+    <button class="enlace" id="reintentar" hidden>Volver a intentar</button>
+    <ul id="comentarios" aria-label="Reseñas del producto"></ul>
+    <p id="sin-resenas" hidden>Este producto todavía no tiene reseñas.</p>
+    <button class="enlace" id="mas-resenas" hidden>Ver más reseñas</button>
+  </dialog>
+  <dialog id="ampliar-foto" aria-label="Foto del pedido">
+    <button class="icono cerrar" aria-label="Cerrar foto" autofocus><svg aria-hidden="true"><use href="#cerrar"/></svg></button>
+    <img alt="Foto del pedido" src="assets/noed-3d-blanco.webp">
+  </dialog>
   <dialog id="favoritos" aria-labelledby="titulo-favoritos">
     <button class="icono cerrar" aria-label="Cerrar favoritos" autofocus><svg aria-hidden="true"><use href="#cerrar"/></svg></button>
     <h2 id="titulo-favoritos">Favoritos</h2>
@@ -221,6 +289,7 @@
         <span class="nombre"></span>
       </button>
       <button class="icono favorito"><svg aria-hidden="true"><use href="#corazon"/></svg></button>
+      <button class="valoracion" aria-haspopup="dialog"></button>
       <div class="pie-producto">
         <span class="rubro"></span>
         <a class="rapida" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#whatsapp"/></svg>Consultar</a>

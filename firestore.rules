@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // La consulta de promedios recorre las opiniones de todos los productos.
+    match /{ruta=**}/opiniones/{autor} {
+      allow read: if true;
+    }
+
+    match /productos/{producto}/opiniones/{autor} {
+      function esAutor() {
+        return request.auth != null && request.auth.uid == autor
+          && request.auth.token.firebase.sign_in_provider == 'google.com'
+          && request.auth.token.email_verified == true;
+      }
+      function fotoValida(fotos, posicion) {
+        return fotos.size() <= posicion ||
+          (fotos[posicion] is bytes && fotos[posicion].size() > 0 && fotos[posicion].size() <= 220000);
+      }
+      function opinionValida() {
+        let d = request.resource.data;
+        return producto in ['carretes', 'celular', 'vaso-500', 'dino', 'notebook',
+          'enhebradores', 'florero', 'llavero', 'pulpo', 'vaso-1l', 'vertical',
+          'maceta', 'patita', 'mate', 'corazon']
+          && d.keys().hasOnly(['nombre', 'estrellas', 'comentario', 'fotos', 'fecha'])
+          && d.nombre == request.auth.token.name && d.nombre is string
+          && d.nombre.size() > 0 && d.nombre.size() <= 150
+          && d.estrellas is int && d.estrellas >= 1 && d.estrellas <= 5
+          && d.comentario is string && d.comentario.size() <= 1000
+          && d.comentario.matches('(?s).*[^\\s].*')
+          && d.fecha == request.time
+          && d.fotos is list && d.fotos.size() <= 3
+          && fotoValida(d.fotos, 0) && fotoValida(d.fotos, 1) && fotoValida(d.fotos, 2);
+      }
+      allow create, update: if esAutor() && opinionValida();
+      allow delete: if esAutor();
+    }
+  }
+}

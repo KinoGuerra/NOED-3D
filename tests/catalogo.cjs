@@ -29,6 +29,19 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
     const iniciales = await nombres();
     assert.equal(iniciales.length, 15);
     assert.equal(new Set(iniciales).size, iniciales.length);
+    assert.equal(await page.locator(".producto .valoracion").count(), iniciales.length);
+    assert.equal(await page.locator(".producto .valoracion svg").count(), iniciales.length * 5);
+    const instagram = page.locator("a.instagram");
+    assert.equal(await instagram.count(), 2);
+    for (const link of await instagram.all()) {
+      assert.equal(await link.getAttribute("href"), "https://www.instagram.com/noed.3d");
+      assert.equal(await link.locator("svg").evaluate(svg => getComputedStyle(svg).stroke), "rgb(0, 0, 0)");
+      await link.hover();
+      assert.ok(await link.locator("svg").evaluate(svg =>
+        getComputedStyle(svg).stroke.includes("#color-instagram") && svg.getBoundingClientRect().width > 24));
+    }
+    await page.mouse.move(0, 0);
+    await page.evaluate(() => scrollTo(0, 0));
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
     await page.evaluate(() => Promise.all(Array.from(document.images, i => { i.loading = "eager"; return i.decode(); })));
     for (const logo of await page.locator(".marca img").all()) {
