@@ -88,8 +88,11 @@ nav [aria-current]::after {
 }
 .acciones { gap: 16px; }
 .instagram { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: #000; }
-.instagram svg { width: 24px; height: 24px; stroke-width: 2; transition: transform .28s var(--suave); }
-.instagram:is(:hover, :focus-visible, :active) svg { stroke: url(#color-instagram); transform: scale(1.28); }
+.instagram svg { width: 24px; height: 24px; stroke-width: 2; }
+:is(.instagram, .cabecera .contacto) svg { transition: transform .28s var(--suave); }
+:is(.instagram, .cabecera .contacto):is(:hover, :focus-visible, :active) svg { transform: scale(1.28); }
+.instagram:is(:hover, :focus-visible, :active) svg { stroke: url(#color-instagram); }
+.cabecera .contacto:is(:hover, :focus-visible, :active) { color: #25d366; background-color: var(--tinta); }
 .guardados { position: relative; }
 .guardados svg { width: 24px; height: 24px; stroke-width: 1.8; }
 .guardados span {

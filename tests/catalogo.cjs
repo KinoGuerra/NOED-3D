@@ -42,6 +42,17 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
     }
     await page.mouse.move(0, 0);
     await page.evaluate(() => scrollTo(0, 0));
+    const contacto = page.locator(".cabecera .contacto");
+    const icono = contacto.locator("svg");
+    const anchoIcono = () => icono.evaluate(svg => svg.getBoundingClientRect().width);
+    const anchoNormal = await anchoIcono();
+    assert.equal(mensaje(await contacto.getAttribute("href")), await contacto.getAttribute("data-whatsapp"));
+    await contacto.hover();
+    assert.equal(await icono.evaluate(svg => getComputedStyle(svg).stroke), "rgb(37, 211, 102)");
+    assert.ok(Math.abs(await anchoIcono() / anchoNormal - 1.28) < .01);
+    await page.mouse.move(0, 0);
+    assert.equal(await anchoIcono(), anchoNormal);
+    assert.equal(await icono.evaluate(svg => getComputedStyle(svg).stroke), "rgb(255, 255, 255)");
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
     await page.evaluate(() => Promise.all(Array.from(document.images, i => { i.loading = "eager"; return i.decode(); })));
     for (const logo of await page.locator(".marca img").all()) {
